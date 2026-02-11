@@ -1,3 +1,910 @@
+/* =========================================
+   Safari Tanzanie - Editorial Cartography
+   ========================================= */
+
+/* CSS Variables - Safari Palette */
+:root {
+    --safari-ocre: #C4A35A;
+    --safari-brun: #5D4037;
+    --safari-vert: #6B8E23;
+    --safari-beige: #F5F0E1;
+    --safari-sable: #E8D5B7;
+
+    --safari-dark: #2C1810;
+    --safari-light: #FFFBF5;
+    --safari-accent: #D4845A;
+
+    /* Typography */
+    --font-display: 'Crimson Pro', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, system-ui, sans-serif;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(93, 64, 55, 0.08);
+    --shadow-md: 0 4px 12px rgba(93, 64, 55, 0.12);
+    --shadow-lg: 0 12px 24px rgba(93, 64, 55, 0.16);
+    --shadow-xl: 0 20px 40px rgba(93, 64, 55, 0.2);
+
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-expand: 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* Layout */
+    --banner-height: 64px;
+    --panel-width: 400px;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    font-family: var(--font-body);
+    color: var(--safari-brun);
+    background: var(--safari-beige);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   Fixed Top Banner
+   ========================================= */
+
+.safari-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--banner-height);
+    background: linear-gradient(135deg, var(--safari-dark) 0%, #3D2518 60%, var(--safari-brun) 100%);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(44, 24, 16, 0.3);
+}
+
+.banner-ornament {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+        var(--safari-ocre) 0%,
+        var(--safari-vert) 30%,
+        var(--safari-ocre) 60%,
+        var(--safari-accent) 100%);
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: 0 var(--space-xl);
+    width: 100%;
+}
+
+.banner-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.banner-title-accent {
+    color: var(--safari-ocre);
+    font-weight: 400;
+}
+
+.banner-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.banner-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.banner-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+}
+
+.banner-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--safari-ocre);
+    line-height: 1;
+}
+
+.banner-stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.banner-stat-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--safari-ocre);
+    opacity: 0.5;
+}
+
+.banner-dates {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-style: italic;
+    font-family: var(--font-display);
+    white-space: nowrap;
+}
+
+.banner-info {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+}
+
+/* =========================================
+   Safari Container (below banner)
+   ========================================= */
+
+.safari-container {
+    position: relative;
+    height: calc(100vh - var(--banner-height));
+    width: 100vw;
+    margin-top: var(--banner-height);
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* =========================================
+   Map (fullscreen behind panel)
+   ========================================= */
+
+.safari-map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--safari-beige);
+}
+
+/* Leaflet Overrides */
+.leaflet-container {
+    font-family: var(--font-body);
+    background: #E8DCC8;
+}
+
+/* Move zoom controls to top-right to avoid panel overlap */
+.leaflet-top.leaflet-left {
+    left: auto;
+    right: 10px;
+}
+
+.leaflet-top.leaflet-left .leaflet-control {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.leaflet-popup-content-wrapper {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 0;
+    overflow: hidden;
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    min-width: 280px;
+}
+
+.safari-popup {
+    padding: var(--space-lg);
+}
+
+.safari-popup-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.safari-popup-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--safari-ocre) 0%, var(--safari-accent) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.safari-popup-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--safari-brun);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.safari-popup-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    font-size: 0.875rem;
+}
+
+.safari-popup-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--safari-brun);
+}
+
+.safari-popup-row svg {
+    flex-shrink: 0;
+    stroke: var(--safari-ocre);
+}
+
+.safari-popup-label {
+    font-weight: 500;
+    color: var(--safari-brun);
+    opacity: 0.6;
+}
+
+/* =========================================
+   Floating Panel (overlay on map)
+   ========================================= */
+
+.safari-panel {
+    position: absolute;
+    top: var(--space-lg);
+    left: var(--space-lg);
+    bottom: var(--space-lg);
+    width: var(--panel-width);
+    background: rgba(255, 251, 245, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 16px;
+    border: 1px solid rgba(196, 163, 90, 0.2);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform var(--transition-slow), opacity var(--transition-slow);
+    overflow: hidden;
+}
+
+.safari-panel.collapsed {
+    transform: translateX(calc(-100% - var(--space-lg)));
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Panel Header */
+.panel-header {
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    border-bottom: 1px solid rgba(196, 163, 90, 0.15);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.panel-title {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--safari-brun);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.panel-subtitle {
+    font-size: 0.8rem;
+    color: var(--safari-brun);
+    opacity: 0.5;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.panel-toggle {
+    position: absolute;
+    top: 50%;
+    right: var(--space-md);
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: rgba(196, 163, 90, 0.1);
+    border: 1px solid rgba(196, 163, 90, 0.2);
+    border-radius: 8px;
+    color: var(--safari-brun);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+}
+
+.panel-toggle:hover {
+    background: rgba(196, 163, 90, 0.2);
+    color: var(--safari-ocre);
+}
+
+.panel-toggle svg {
+    transition: transform var(--transition-base);
+}
+
+.safari-panel.collapsed .panel-toggle svg {
+    transform: rotate(180deg);
+}
+
+/* Collapsed state: show a floating re-open button */
+.safari-panel.collapsed + .panel-reopen,
+.panel-reopen {
+    display: none;
+}
+
+/* Day Cards Container */
+.day-cards {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--space-md);
+    scrollbar-width: thin;
+    scrollbar-color: var(--safari-ocre) transparent;
+}
+
+.day-cards::-webkit-scrollbar {
+    width: 5px;
+}
+
+.day-cards::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.day-cards::-webkit-scrollbar-thumb {
+    background: var(--safari-ocre);
+    border-radius: 3px;
+}
+
+/* =========================================
+   Day Card
+   ========================================= */
+
+.day-card {
+    background: white;
+    border: 1px solid rgba(93, 64, 55, 0.08);
+    border-radius: 12px;
+    margin-bottom: var(--space-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    animation: slideInCard var(--transition-slow) backwards;
+}
+
+@keyframes slideInCard {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.day-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--safari-ocre), var(--safari-accent));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--transition-base);
+}
+
+.day-card:hover::before,
+.day-card.active::before {
+    transform: scaleY(1);
+}
+
+.day-card:hover {
+    border-color: rgba(196, 163, 90, 0.3);
+    box-shadow: var(--shadow-md);
+}
+
+.day-card.active {
+    background: linear-gradient(135deg, #FFFBF5 0%, #F5F0E1 100%);
+    border-color: var(--safari-ocre);
+    box-shadow: 0 4px 16px rgba(196, 163, 90, 0.2);
+}
+
+/* Day Card Summary (always visible row) */
+.day-card-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+}
+
+/* Day Card Number */
+.day-card-number {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--safari-ocre) 0%, var(--safari-accent) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+}
+
+.day-card:hover .day-card-number,
+.day-card.active .day-card-number {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-md);
+}
+
+/* Day Card Content */
+.day-card-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.day-card-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--safari-brun);
+    line-height: 1.25;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.day-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.75rem;
+    color: var(--safari-brun);
+    opacity: 0.6;
+}
+
+.day-card-distance {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--safari-vert);
+    font-weight: 500;
+    opacity: 1;
+}
+
+.day-card-distance svg {
+    stroke: var(--safari-vert);
+}
+
+.day-card-accommodation {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Chevron (expand indicator) */
+.day-card-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    min-width: 24px;
+    opacity: 0.3;
+    transition: all var(--transition-base);
+}
+
+.day-card-chevron svg {
+    stroke: var(--safari-ocre);
+    transition: transform var(--transition-base);
+}
+
+.day-card:hover .day-card-chevron {
+    opacity: 0.6;
+}
+
+.day-card.active .day-card-chevron {
+    opacity: 1;
+}
+
+.day-card.expanded .day-card-chevron svg {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   Day Card Expanded Details
+   ========================================= */
+
+.day-card-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-expand), opacity var(--transition-expand);
+    opacity: 0;
+}
+
+.day-card.expanded .day-card-details {
+    max-height: 600px;
+    opacity: 1;
+}
+
+.detail-section {
+    padding: 0 var(--space-lg) var(--space-md);
+}
+
+.detail-section:first-child {
+    padding-top: 0;
+    border-top: 1px solid rgba(196, 163, 90, 0.1);
+    margin-top: 0;
+    padding-top: var(--space-md);
+}
+
+.detail-description {
+    font-size: 0.813rem;
+    line-height: 1.6;
+    color: var(--safari-brun);
+    opacity: 0.8;
+}
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--safari-ocre);
+    margin-bottom: var(--space-xs);
+}
+
+.detail-heading svg {
+    stroke: var(--safari-ocre);
+    flex-shrink: 0;
+}
+
+/* Activities */
+.detail-activities {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.detail-activities li {
+    font-size: 0.8rem;
+    color: var(--safari-brun);
+    padding-left: var(--space-md);
+    position: relative;
+    line-height: 1.4;
+}
+
+.detail-activities li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--safari-vert);
+}
+
+/* Wildlife Tags */
+.detail-wildlife-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.wildlife-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: linear-gradient(135deg, rgba(107, 142, 35, 0.08), rgba(107, 142, 35, 0.15));
+    border: 1px solid rgba(107, 142, 35, 0.2);
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--safari-vert);
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: default;
+    text-overflow: ellipsis;
+}
+
+.wildlife-tag.scrolling {
+    text-overflow: clip;
+}
+
+/* Highlights */
+.detail-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.detail-highlights li {
+    font-size: 0.8rem;
+    color: var(--safari-brun);
+    padding-left: var(--space-md);
+    position: relative;
+    line-height: 1.4;
+}
+
+.detail-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 6px;
+    height: 6px;
+    background: var(--safari-ocre);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Accommodation detail */
+.detail-accommodation {
+    background: rgba(196, 163, 90, 0.05);
+    border-radius: 8px;
+    padding: var(--space-md) var(--space-lg) !important;
+    margin: 0 var(--space-md) var(--space-md);
+}
+
+.detail-accommodation-name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--safari-brun);
+    margin-bottom: 0.25rem;
+}
+
+.detail-accommodation-desc {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--safari-brun);
+    opacity: 0.7;
+}
+
+/* =========================================
+   Custom Marker Styles
+   ========================================= */
+
+.safari-marker {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--safari-ocre) 0%, var(--safari-accent) 100%);
+    border: 3px solid white;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: white;
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.safari-marker:hover {
+    transform: scale(1.2);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000 !important;
+}
+
+.safari-marker.active {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px rgba(196, 163, 90, 0.4), var(--shadow-lg);
+    background: linear-gradient(135deg, var(--safari-vert) 0%, #7BA328 100%);
+    border-color: white;
+}
+
+.safari-marker.highlighted {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 4px rgba(196, 163, 90, 0.3), var(--shadow-lg);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(196, 163, 90, 0.3), var(--shadow-lg);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(196, 163, 90, 0.1), var(--shadow-lg);
+    }
+}
+
+/* Route Line Styles */
+.leaflet-interactive {
+    stroke: var(--safari-ocre);
+    stroke-width: 3;
+    stroke-dasharray: 8, 8;
+    stroke-linecap: round;
+    opacity: 0.7;
+    transition: all var(--transition-base);
+}
+
+.leaflet-interactive:hover {
+    stroke-width: 4;
+    opacity: 1;
+}
+
+/* =========================================
+   Responsive Design
+   ========================================= */
+
+@media (max-width: 1024px) {
+    :root {
+        --panel-width: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --banner-height: 56px;
+        --panel-width: calc(100vw - 2rem);
+    }
+
+    .banner-content {
+        gap: var(--space-sm);
+        padding: 0 var(--space-md);
+    }
+
+    .banner-title {
+        font-size: 1.125rem;
+    }
+
+    .banner-dates,
+    .banner-info {
+        display: none;
+    }
+
+    .banner-stat-value {
+        font-size: 1.125rem;
+    }
+
+    .safari-panel {
+        top: var(--space-md);
+        left: var(--space-md);
+        bottom: auto;
+        max-height: calc(100% - var(--space-xl));
+        right: var(--space-md);
+        width: auto;
+    }
+
+    .safari-panel.collapsed {
+        transform: translateY(calc(-100% - var(--space-md)));
+    }
+
+    .day-card-title {
+        font-size: 0.938rem;
+    }
+
+    .leaflet-popup-content {
+        min-width: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner-title {
+        font-size: 1rem;
+    }
+
+    .banner-stat-value {
+        font-size: 1rem;
+    }
+
+    .banner-divider:nth-child(n+4) {
+        display: none;
+    }
+
+    .day-card-summary {
+        padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+    }
+
+    .day-card-number {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 1rem;
+    }
+}
+
+/* =========================================
+   Animations
+   ========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   Print Styles
+   ========================================= */
+
+@media print {
+    .safari-banner {
+        position: relative;
+        background: white;
+        color: black;
+        box-shadow: none;
+    }
+
+    .safari-panel {
+        position: relative;
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .panel-toggle {
+        display: none;
+    }
+
+    .day-card {
+        page-break-inside: avoid;
+    }
+
+    .day-card-details {
+        max-height: none;
+        opacity: 1;
+    }
 }

@@ -1,0 +1,208 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Safari Tanzanie - Parcs du Nord & Zanzibar{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+{# ===== Fixed Top Banner ===== #}
+<header class="safari-banner">
+    <div class="banner-ornament"></div>
+    <div class="banner-content">
+        <h1 class="banner-title">Safari <span class="banner-title-accent">Tanzanie</span></h1>
+        <div class="banner-divider"></div>
+        <div class="banner-stats">
+            <div class="banner-stat">
+                <span class="banner-stat-value">11</span>
+                <span class="banner-stat-label">jours</span>
+            </div>
+            <div class="banner-stat-sep"></div>
+            <div class="banner-stat">
+                <span class="banner-stat-value">515</span>
+                <span class="banner-stat-label">km</span>
+            </div>
+        </div>
+        <div class="banner-divider"></div>
+        <p class="banner-dates">21 fev. — 3 mars 2026</p>
+        <div class="banner-divider"></div>
+        <p class="banner-info">Privatise &bull; 4 personnes</p>
+    </div>
+</header>
+
+{# ===== Main Layout (Map + Floating Panel) ===== #}
+<div class="safari-container"
+     data-controller="sidebar map"
+     data-sidebar-target="container"
+     data-map-target="container">
+
+    {# Full-screen Map #}
+    <main class="safari-map"
+          id="map"
+          data-map-target="map">
+    </main>
+
+    {# Floating Sidebar Panel #}
+    <aside class="safari-panel"
+           data-sidebar-target="sidebar"
+           data-map-target="sidebar">
+
+        {# Panel Header #}
+        <div class="panel-header">
+            <h2 class="panel-title">Itineraire</h2>
+            <span class="panel-subtitle">Parcs du Nord & Zanzibar</span>
+            <button class="panel-toggle"
+                    data-action="click->sidebar#toggle"
+                    data-sidebar-target="toggle"
+                    aria-label="Reduire le panneau">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        {# Day Cards #}
+        <div class="day-cards" data-sidebar-target="cardContainer">
+            {% for day in days %}
+            <article class="day-card"
+                     data-action="click->sidebar#selectDay mouseover->sidebar#highlightDay mouseout->sidebar#unhighlightDay"
+                     data-sidebar-target="card"
+                     data-day="{{ day.day }}"
+                     data-lat="{{ day.latitude }}"
+                     data-lng="{{ day.longitude }}"
+                     style="animation-delay: {{ loop.index0 * 0.04 }}s">
+
+                {# Card Summary (always visible) #}
+                <div class="day-card-summary">
+                    <div class="day-card-number">
+                        <span>{{ day.day }}</span>
+                    </div>
+
+                    <div class="day-card-content">
+                        <h3 class="day-card-title">{{ day.title }}</h3>
+                        <div class="day-card-meta">
+                            {% if day.distance > 0 %}
+                            <span class="day-card-distance">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                {{ day.distance }} km
+                            </span>
+                            {% endif %}
+                            {% if day.accommodation %}
+                            <span class="day-card-accommodation">{{ day.accommodation }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="day-card-chevron">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                {# Card Expanded Details (hidden by default) #}
+                <div class="day-card-details">
+                    {# Description #}
+                    {% if day.description %}
+                    <div class="detail-section">
+                        <p class="detail-description">{{ day.description|length > 200 ? day.description|slice(0, 200) ~ '...' : day.description }}</p>
+                    </div>
+                    {% endif %}
+
+                    {# Activities #}
+                    {% if day.activities %}
+                    <div class="detail-section">
+                        <h4 class="detail-heading">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            Activites
+                        </h4>
+                        <ul class="detail-activities">
+                            {% for activity in day.activities|slice(0, 4) %}
+                            <li>{{ activity }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {# Wildlife #}
+                    {% if day.wildlife %}
+                    <div class="detail-section">
+                        <h4 class="detail-heading">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+                            </svg>
+                            Faune
+                        </h4>
+                        <div class="detail-wildlife-tags">
+                            {% for animal in day.wildlife|slice(0, 6) %}
+                            <span class="wildlife-tag">{{ animal }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {# Highlights #}
+                    {% if day.highlights %}
+                    <div class="detail-section">
+                        <h4 class="detail-heading">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                            Points forts
+                        </h4>
+                        <ul class="detail-highlights">
+                            {% for highlight in day.highlights|slice(0, 3) %}
+                            <li>{{ highlight }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    {# Accommodation #}
+                    {% if day.accommodation %}
+                    <div class="detail-section detail-accommodation">
+                        <h4 class="detail-heading">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            Hebergement
+                        </h4>
+                        <p class="detail-accommodation-name">{{ day.accommodation }}</p>
+                        {% if day.accommodationDescription %}
+                        <p class="detail-accommodation-desc">{{ day.accommodationDescription }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </aside>
+</div>
+
+{# Safari Days Data for JavaScript #}
+<script id="safari-data" type="application/json">
+{{ daysJson|raw }}
+</script>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+{% endblock %}
