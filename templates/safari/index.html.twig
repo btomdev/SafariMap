@@ -112,10 +112,34 @@
 
                 {# Card Expanded Details (hidden by default) #}
                 <div class="day-card-details">
+                    <div class="day-card-details-inner">
+
+                    {# Image Gallery #}
+                    {% if day.images is not empty %}
+                    <div class="detail-section detail-gallery-section">
+                        <div class="detail-gallery" data-sidebar-target="gallery">
+                            <div class="detail-gallery-track">
+                                {% for image in day.images %}
+                                <div class="detail-gallery-slide">
+                                    <img src="{{ image.src }}" alt="{{ image.alt }}" loading="lazy">
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% if day.images|length > 1 %}
+                            <div class="detail-gallery-dots">
+                                {% for image in day.images %}
+                                <span class="detail-gallery-dot{{ loop.first ? ' active' : '' }}" data-index="{{ loop.index0 }}"></span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
                     {# Description #}
                     {% if day.description %}
                     <div class="detail-section">
-                        <p class="detail-description">{{ day.description|length > 200 ? day.description|slice(0, 200) ~ '...' : day.description }}</p>
+                        <p class="detail-description">{{ day.description }}</p>
                     </div>
                     {% endif %}
 
@@ -130,7 +154,7 @@
                             Activites
                         </h4>
                         <ul class="detail-activities">
-                            {% for activity in day.activities|slice(0, 4) %}
+                            {% for activity in day.activities %}
                             <li>{{ activity }}</li>
                             {% endfor %}
                         </ul>
@@ -147,7 +171,7 @@
                             Faune
                         </h4>
                         <div class="detail-wildlife-tags">
-                            {% for animal in day.wildlife|slice(0, 6) %}
+                            {% for animal in day.wildlife %}
                             <span class="wildlife-tag">{{ animal }}</span>
                             {% endfor %}
                         </div>
@@ -164,7 +188,7 @@
                             Points forts
                         </h4>
                         <ul class="detail-highlights">
-                            {% for highlight in day.highlights|slice(0, 3) %}
+                            {% for highlight in day.highlights %}
                             <li>{{ highlight }}</li>
                             {% endfor %}
                         </ul>
@@ -187,6 +211,8 @@
                         {% endif %}
                     </div>
                     {% endif %}
+
+                    </div>{# /.day-card-details-inner #}
                 </div>
             </article>
             {% endfor %}

@@ -62,6 +62,9 @@ class SafariDay
 
         #[ORM\Column(nullable: true)]
         public ?float $nextLongitude = null,
+
+        #[ORM\Column(type: Types::JSON)]
+        public array $images = [],
     ) {}
 
     public function getId(): ?int
@@ -97,6 +100,7 @@ class SafariDay
                 'latitude' => $this->nextLatitude,
                 'longitude' => $this->nextLongitude,
             ] : null,
+            'images' => $this->images,
         ];
     }
 }

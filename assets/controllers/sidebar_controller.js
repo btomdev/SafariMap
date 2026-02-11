@@ -12,6 +12,7 @@ export default class extends Controller {
         this.currentDayCard = null;
         this.expandedCard = null;
         this._setupWildlifeTagScroll();
+        this._setupGalleries();
     }
 
     toggle(event) {
@@ -189,6 +190,46 @@ export default class extends Controller {
         tag.classList.remove('scrolling');
         tag.style.transition = '';
         tag.style.textIndent = '';
+    }
+
+    // Gallery: sync dots with horizontal scroll and enable dot click navigation
+    _setupGalleries() {
+        this.element.addEventListener('scroll', (e) => {
+            const track = e.target.closest('.detail-gallery-track');
+            if (!track) return;
+
+            const gallery = track.closest('.detail-gallery');
+            if (!gallery) return;
+
+            const slides = track.querySelectorAll('.detail-gallery-slide');
+            const dots = gallery.querySelectorAll('.detail-gallery-dot');
+            if (slides.length === 0 || dots.length === 0) return;
+
+            const scrollLeft = track.scrollLeft;
+            const slideWidth = slides[0].offsetWidth;
+            const activeIndex = Math.round(scrollLeft / slideWidth);
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === activeIndex);
+            });
+        }, true);
+
+        this.element.addEventListener('click', (e) => {
+            const dot = e.target.closest('.detail-gallery-dot');
+            if (!dot) return;
+
+            const index = parseInt(dot.dataset.index);
+            const gallery = dot.closest('.detail-gallery');
+            const track = gallery.querySelector('.detail-gallery-track');
+            const slide = track.querySelectorAll('.detail-gallery-slide')[index];
+
+            if (slide) {
+                track.scrollTo({
+                    left: slide.offsetLeft,
+                    behavior: 'smooth'
+                });
+            }
+        });
     }
 
     // Public method to select day from external sources (e.g., map marker click)

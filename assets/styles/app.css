@@ -567,15 +567,36 @@ body {
    ========================================= */
 
 .day-card-details {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height var(--transition-expand), opacity var(--transition-expand);
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--transition-expand), opacity var(--transition-expand);
     opacity: 0;
 }
 
 .day-card.expanded .day-card-details {
-    max-height: 600px;
+    grid-template-rows: 1fr;
     opacity: 1;
+}
+
+.day-card-details-inner {
+    overflow: hidden;
+}
+
+.day-card.expanded .day-card-details-inner {
+    overflow-y: auto;
+    max-height: 50vh;
+    scrollbar-width: thin;
+    scrollbar-color: var(--safari-ocre) transparent;
+    padding-bottom: var(--space-md);
+}
+
+.day-card-details-inner::-webkit-scrollbar {
+    width: 4px;
+}
+
+.day-card-details-inner::-webkit-scrollbar-thumb {
+    background: var(--safari-ocre);
+    border-radius: 2px;
 }
 
 .detail-section {
@@ -700,7 +721,73 @@ body {
     background: rgba(196, 163, 90, 0.05);
     border-radius: 8px;
     padding: var(--space-md) var(--space-lg) !important;
-    margin: 0 var(--space-md) var(--space-md);
+    margin: 0 var(--space-md) var(--space-lg);
+}
+
+/* =========================================
+   Image Gallery
+   ========================================= */
+
+.detail-gallery-section {
+    padding: 0 !important;
+}
+
+.detail-gallery {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(196, 163, 90, 0.1);
+}
+
+.detail-gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0;
+}
+
+.detail-gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.detail-gallery-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+.detail-gallery-slide img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: var(--space-xs) 0;
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+}
+
+.detail-gallery-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(93, 64, 55, 0.2);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.detail-gallery-dot.active {
+    background: var(--safari-ocre);
+    border-color: var(--safari-ocre);
+    transform: scale(1.2);
 }
 
 .detail-accommodation-name {

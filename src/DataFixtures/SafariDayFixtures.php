@@ -30,6 +30,7 @@ class SafariDayFixtures extends Fixture
                 parkDescription: $dayData['parkDescription'] ?? null,
                 nextLatitude: $dayData['nextLatitude'],
                 nextLongitude: $dayData['nextLongitude'],
+                images: $dayData['images'] ?? [],
             );
 
             $manager->persist($safariDay);
@@ -68,6 +69,10 @@ class SafariDayFixtures extends Fixture
                 ],
                 'nextLatitude' => -4.0500,
                 'nextLongitude' => 36.0000,
+                'images' => [
+                    ['src' => '/images/safari/day1-arumeru-pool.png', 'alt' => 'Arumeru Lodge - Piscine et jardins tropicaux'],
+                    ['src' => '/images/safari/day1-arumeru-room.png', 'alt' => 'Arumeru Lodge - Chambre avec lit à baldaquin'],
+                ],
             ],
             [
                 'day' => 2,
@@ -106,6 +111,11 @@ class SafariDayFixtures extends Fixture
                 'parkDescription' => '2600 km², altitude 1100m, établi en 1970. Traversé par la rivière Tarangire du Sud au Nord. Célèbre pour ses champs de baobabs et sa concentration massive d\'éléphants. Deuxième plus grande concentration de faune après le Serengeti.',
                 'nextLatitude' => -3.5333,
                 'nextLongitude' => 35.8333,
+                'images' => [
+                    ['src' => '/images/safari/day2-maweninga-tent.png', 'alt' => 'Maweninga Camp - Tente avec vue panoramique'],
+                    ['src' => '/images/safari/day2-elephant.png', 'alt' => 'Éléphant du Tarangire'],
+                    ['src' => '/images/safari/day2-starling.png', 'alt' => 'Oiseau Superbe Étourneau - Tarangire'],
+                ],
             ],
             [
                 'day' => 3,
@@ -143,6 +153,10 @@ class SafariDayFixtures extends Fixture
                 'parkDescription' => '330 km² (dont 230 km² de lac). Falaises rouges et brunes de 600m formant l\'escarpement de la Rift Valley. Plus de 400 espèces d\'oiseaux recensées. Premier contact de qualité avec la faune tanzanienne.',
                 'nextLatitude' => -3.3500,
                 'nextLongitude' => 35.6667,
+                'images' => [
+                    ['src' => '/images/safari/day3-bashay-lodge.png', 'alt' => 'Bashay Rift Lodge - Chambre spacieuse'],
+                    ['src' => '/images/safari/day3-bashay-pool.png', 'alt' => 'Bashay Rift Lodge - Piscine avec vue panoramique'],
+                ],
             ],
             [
                 'day' => 4,
@@ -184,6 +198,12 @@ class SafariDayFixtures extends Fixture
                 'parkDescription' => 'Plus grande caldeira volcanique intacte au monde. 19.2 km de diamètre (taille de Paris), 610m de profondeur, 304 km². Environ 20 rhinocéros noirs (dernier bastion en Tanzanie du nord). Population de lions la plus dense connue. Plus forte densité de prédateurs mammifères d\'Afrique.',
                 'nextLatitude' => -2.9930,
                 'nextLongitude' => 35.3505,
+                'images' => [
+                    ['src' => '/images/safari/day4-ngorongoro-panorama.png', 'alt' => 'Cratère du Ngorongoro - Vue panoramique'],
+                    ['src' => '/images/safari/day4-leopard.png', 'alt' => 'Léopard dans le Ngorongoro'],
+                    ['src' => '/images/safari/day4-olduvai-tent.png', 'alt' => 'Olduvai Camp - Tente de luxe'],
+                    ['src' => '/images/safari/day4-olduvai-masai.png', 'alt' => 'Masai marchant dans les plaines'],
+                ],
             ],
             [
                 'day' => 5,
@@ -229,6 +249,11 @@ class SafariDayFixtures extends Fixture
                 'parkDescription' => 'Le plus ancien et le plus célèbre des parcs tanzaniens. 14.763 km² (presque 2 fois la Corse). Migration annuelle de 6 millions de sabots (gnous, zèbres, gazelles). Plus de 500 espèces d\'oiseaux. Spectacle permanent de la lutte prédateurs/proies.',
                 'nextLatitude' => -2.4500,
                 'nextLongitude' => 34.8000,
+                'images' => [
+                    ['src' => '/images/safari/day5-ronjo-tent.png', 'alt' => 'Ronjo Camp - Tente safari'],
+                    ['src' => '/images/safari/day5-ronjo-night.png', 'alt' => 'Ronjo Camp - Ambiance nocturne avec lampes à pétrole'],
+                    ['src' => '/images/safari/day5-sunset-acacia.png', 'alt' => 'Coucher de soleil sous un acacia - Serengeti'],
+                ],
             ],
             [
                 'day' => 6,
@@ -267,6 +292,12 @@ class SafariDayFixtures extends Fixture
                 'parkDescription' => 'Le plus ancien et le plus célèbre des parcs tanzaniens. 14.763 km² (presque 2 fois la Corse). Migration annuelle de 6 millions de sabots (gnous, zèbres, gazelles). Plus de 500 espèces d\'oiseaux.',
                 'nextLatitude' => -2.9667,
                 'nextLongitude' => 34.8667,
+                'images' => [
+                    ['src' => '/images/safari/day6-lioness-drinking.png', 'alt' => 'Lionne buvant dans le Serengeti'],
+                    ['src' => '/images/safari/day6-lion-grass.png', 'alt' => 'Lion dans les hautes herbes'],
+                    ['src' => '/images/safari/day6-cheetah-cubs.png', 'alt' => 'Bébés guépards jouant'],
+                    ['src' => '/images/safari/day6-serengeti-elephants.png', 'alt' => 'Éléphants dans le Serengeti'],
+                ],
             ],
             [
                 'day' => 7,
@@ -304,6 +335,10 @@ class SafariDayFixtures extends Fixture
                 'parkDescription' => 'Aire de conservation du Ngorongoro (Ouest, près du Serengeti). Dans le chemin de la grande migration. Meilleure période: janvier à mars. Couverte d\'acacias et steppe buissonnante. Lacs sodés: Ndutu et Masek. Population célèbre de guépards (sujets de nombreux documentaires).',
                 'nextLatitude' => -3.3500,
                 'nextLongitude' => 35.6667,
+                'images' => [
+                    ['src' => '/images/safari/day7-giraffes.png', 'alt' => 'Girafes dans la région de Ndutu'],
+                    ['src' => '/images/safari/day7-cheetahs.png', 'alt' => 'Guépards de Ndutu'],
+                ],
             ],
             [
                 'day' => 8,
@@ -333,6 +368,10 @@ class SafariDayFixtures extends Fixture
                 ],
                 'nextLatitude' => -6.1659,
                 'nextLongitude' => 39.1880,
+                'images' => [
+                    ['src' => '/images/safari/day8-karafuu-cottage.png', 'alt' => 'Karafuu Beach Resort - Cottage sur la plage'],
+                    ['src' => '/images/safari/day8-karafuu-pool.png', 'alt' => 'Karafuu Beach Resort - Piscine'],
+                ],
             ],
             [
                 'day' => 9,
@@ -362,6 +401,9 @@ class SafariDayFixtures extends Fixture
                 ],
                 'nextLatitude' => -6.1659,
                 'nextLongitude' => 39.1880,
+                'images' => [
+                    ['src' => '/images/safari/day9-zanzibar-dhow.png', 'alt' => 'Zanzibar - Plage et dhow traditionnel'],
+                ],
             ],
             [
                 'day' => 10,
