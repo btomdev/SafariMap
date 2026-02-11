@@ -1,0 +1,168 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [36.6830, -3.3869],
+          [36.0000, -4.0500],
+          [35.8333, -3.5333],
+          [35.6667, -3.3500],
+          [35.5900, -3.1700],
+          [35.3505, -2.9930],
+          [34.8000, -2.4500],
+          [34.8000, -2.4500],
+          [34.8667, -2.9667],
+          [35.6667, -3.3500],
+          [36.6830, -3.3869],
+          [39.1880, -6.1659]
+        ]
+      },
+      "properties": {
+        "name": "Safari Route Complète",
+        "description": "Parcours complet du safari de 11 jours",
+        "totalDistance": 1015,
+        "duration": "11 jours / 10 nuits",
+        "type": "route",
+        "color": "#C4A35A"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [36.6830, -3.3869]
+      },
+      "properties": {
+        "day": 1,
+        "name": "Arusha - Arumeru Lodge",
+        "type": "lodge",
+        "description": "Arrivée en Tanzanie - Premier contact",
+        "icon": "lodge",
+        "region": "Arusha"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [36.0000, -4.0500]
+      },
+      "properties": {
+        "day": 2,
+        "name": "Parc National du Tarangire",
+        "type": "park",
+        "description": "Royaume des éléphants et des baobabs",
+        "icon": "park",
+        "region": "Tarangire"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.8333, -3.5333]
+      },
+      "properties": {
+        "day": 3,
+        "name": "Lac Manyara",
+        "type": "lake",
+        "description": "Paradis des ornithologues - Plus de 400 espèces d'oiseaux",
+        "icon": "lake",
+        "region": "Lac Manyara"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.6667, -3.3500]
+      },
+      "properties": {
+        "day": 3,
+        "name": "Karatu - Bashay Rift Lodge",
+        "type": "lodge",
+        "description": "Lodge 4 étoiles avec vue 360° sur le Ngorongoro",
+        "icon": "lodge",
+        "region": "Karatu"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.5900, -3.1700]
+      },
+      "properties": {
+        "day": 4,
+        "name": "Cratère du Ngorongoro",
+        "type": "crater",
+        "description": "Plus grande caldeira intacte au monde - Joyau de la Tanzanie",
+        "icon": "crater",
+        "region": "Ngorongoro"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.3505, -2.9930]
+      },
+      "properties": {
+        "day": 4,
+        "name": "Olduvai Camp",
+        "type": "lodge",
+        "description": "Berceau de l'humanité - Camp de luxe dans les kopjes",
+        "icon": "lodge",
+        "region": "Olduvai"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.8000, -2.4500]
+      },
+      "properties": {
+        "day": 5,
+        "name": "Serengeti Central (Seronera)",
+        "type": "park",
+        "description": "Le plus célèbre des parcs - Migration spectaculaire",
+        "icon": "park",
+        "region": "Serengeti"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.8667, -2.9667]
+      },
+      "properties": {
+        "day": 7,
+        "name": "Ndutu",
+        "type": "park",
+        "description": "Grande migration - Royaume des guépards",
+        "icon": "park",
+        "region": "Ndutu"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.1880, -6.1659]
+      },
+      "properties": {
+        "day": 8,
+        "name": "Zanzibar - Karafuu Beach Resort",
+        "type": "beach",
+        "description": "Île aux épices - Plages paradisiaques",
+        "icon": "beach",
+        "region": "Zanzibar"
+      }
+    }
+  ]
+}

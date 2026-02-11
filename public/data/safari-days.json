@@ -1,0 +1,645 @@
+{
+  "safari": {
+    "name": "Safari Parcs du Nord & Zanzibar",
+    "duration": "11 jours / 10 nuits",
+    "dates": "21 février au 3 mars 2026",
+    "participants": 4,
+    "type": "Entièrement privatisé"
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "Arrivée Aéroport de Kilimandjaro",
+      "subtitle": "Arusha - Première nuit en Tanzanie",
+      "description": "Bienvenue en Tanzanie ! Selon vos vols, arrivée à l'aéroport de Kilimandjaro dans l'après-midi ou soirée. Accueil par notre équipe, court transfert pour rejoindre votre lodge. Pour débuter ou terminer votre safari, l'Arumeru Lodge est idéalement situé entre la ville d'Arusha et l'aéroport de Kilimandjaro. Construit sur une ancienne plantation de caféiers, ce lodge avec une vue imprenable sur le Mt Meru et le Kilimandjaro, est un îlot de tranquillité dans de luxuriants jardins tropicaux. La grande piscine chauffée, permet de se relaxer au milieu de ces espaces verdoyants. Les 30 chambres de l'Arumeru Lodge, sont spacieuses et décorées avec goût. Chaque chambre offre une terrasse donnant sur les jardins où vous pourrez apercevoir les petites antilopes Dik-dik et les pintades en liberté entre les chalets.",
+      "location": {
+        "name": "Arumeru Lodge, Arusha",
+        "latitude": -3.3869,
+        "longitude": 36.683,
+        "type": "lodge",
+        "region": "Arusha"
+      },
+      "distance": 45,
+      "duration": "50 min",
+      "accommodation": {
+        "name": "Arumeru Lodge",
+        "description": "Lodge de charme construit sur une ancienne plantation de caféiers avec vue imprenable sur le Mt Meru et le Kilimandjaro",
+        "stars": 4,
+        "amenities": ["Piscine chauffée", "Jardins tropicaux", "30 chambres spacieuses", "Terrasses privées", "Restaurant", "Bar"]
+      },
+      "activities": [
+        "Accueil à l'aéroport de Kilimandjaro",
+        "Transfert au lodge",
+        "Relaxation dans les jardins tropicaux",
+        "Baignade dans la piscine chauffée",
+        "Observation de la faune locale dans les jardins"
+      ],
+      "wildlife": [
+        {"name": "Dik-dik", "nameFr": "Antilope Dik-dik", "nameEn": "Kirk's Dik-dik"},
+        {"name": "Pintades", "nameFr": "Pintades sauvages", "nameEn": "Helmeted Guineafowl"}
+      ],
+      "highlights": [
+        "Vue imprenable sur le Mt Meru (4566m) et le Kilimandjaro (5895m)",
+        "Ancienne plantation de caféiers transformée en lodge",
+        "Jardins tropicaux luxuriants",
+        "Premier contact avec la faune tanzanienne",
+        "Accueil chaleureux et authentique"
+      ],
+      "tips": [
+        "Arrivez reposé pour profiter pleinement du safari dès le lendemain",
+        "Prévoyez des vêtements légers pour la piscine",
+        "Explorez les jardins au crépuscule pour observer les Dik-dik",
+        "Profitez du coucher de soleil sur le Kilimandjaro depuis votre terrasse"
+      ],
+      "nextLocation": {
+        "latitude": -4.05,
+        "longitude": 36.0
+      }
+    },
+    {
+      "day": 2,
+      "title": "Parc National du Tarangire",
+      "subtitle": "Premier safari - Royaume des éléphants",
+      "description": "Départ après le petit-déjeuner pour une journée de safari dans le parc national du Tarangire. Déjeuner pique-nique au coeur du parc. En fin d'après-midi court transfert pour rejoindre votre hébergement. Perché sur le sommet d'un imposant massif granitique, ce camp a le privilège d'être dans l'enceinte même du parc national du Tarangire. Les 16 tentes sont toutes équipées de vrais lits, d'un mobilier de terrasse ainsi que d'une partie sanitaire attenante avec douche chaude, petit lavabo et WC. Depuis les terrasses, on domine le parc du Tarangire ainsi que les lacs Manyara et Burunge. Un petit bar construit autour des rochers est disponible. Une plateforme en bois domine le parc et forme une terrasse où vous pourrez appréciez de mémorables couchers de soleil à l'heure de l'apéritif. Après le diner vous pourrez vous installer autour du feu de camp, pour faire connaissance avec les Masais qui gardent le camp ou tout simplement apprécier le ciel étoilé.",
+      "location": {
+        "name": "Parc National du Tarangire",
+        "latitude": -4.05,
+        "longitude": 36.0,
+        "type": "park",
+        "region": "Tarangire"
+      },
+      "distance": 120,
+      "duration": "2h",
+      "accommodation": {
+        "name": "Maweninga Camp",
+        "description": "Camp de tentes perché sur un massif granitique dans l'enceinte du parc avec vue panoramique",
+        "stars": 3,
+        "amenities": ["16 tentes équipées", "Douche chaude", "Bar", "Plateforme panoramique", "Feu de camp", "Gardiens Masais"]
+      },
+      "activities": [
+        "Safari dans le parc national du Tarangire",
+        "Déjeuner pique-nique au cœur du parc",
+        "Coucher de soleil depuis la plateforme panoramique",
+        "Soirée feu de camp avec les Masais",
+        "Observation du ciel étoilé africain"
+      ],
+      "wildlife": [
+        {"name": "Éléphants", "nameFr": "Éléphant d'Afrique", "nameEn": "African Elephant", "note": "Plusieurs centaines de têtes"},
+        {"name": "Oryx", "nameFr": "Oryx beisa", "nameEn": "East African Oryx"},
+        {"name": "Gérénuk", "nameFr": "Gazelle à long cou", "nameEn": "Gerenuk"},
+        {"name": "Petit Koudou", "nameFr": "Petit Koudou", "nameEn": "Lesser Kudu"},
+        {"name": "Lions", "nameFr": "Lion d'Afrique", "nameEn": "African Lion"},
+        {"name": "Léopards", "nameFr": "Léopard d'Afrique", "nameEn": "African Leopard"},
+        {"name": "Guépards", "nameFr": "Guépard", "nameEn": "Cheetah"}
+      ],
+      "highlights": [
+        "Deuxième plus grande concentration de faune après le Serengeti",
+        "Champs de baobabs centenaires",
+        "Rivière Tarangire traversant le parc du Sud au Nord",
+        "Antilopes de zones désertiques rares",
+        "Vue panoramique sur les lacs Manyara et Burunge"
+      ],
+      "parkInfo": {
+        "name": "Parc National du Tarangire",
+        "description": "Parc réputé pour ses immenses troupeaux d'éléphants et ses baobabs géants",
+        "area": "2600 km²",
+        "altitude": "1100 mètres",
+        "established": "1970"
+      },
+      "tips": [
+        "Apportez des jumelles pour observer les éléphants de près",
+        "Le parc est particulièrement beau en fin d'après-midi",
+        "Les baobabs offrent d'excellentes opportunités photo",
+        "Prévoyez un bon appareil photo avec téléobjectif",
+        "La rivière Tarangire attire la faune en saison sèche"
+      ],
+      "nextLocation": {
+        "latitude": -3.5333,
+        "longitude": 35.8333
+      }
+    },
+    {
+      "day": 3,
+      "title": "Tarangire / Lac Manyara / Karatu",
+      "subtitle": "Deux parcs en un jour - Paradis des ornithologues",
+      "description": "Dernier safari matinal dans le parc national du Tarangire ; puis poursuite de votre journée de safari dans le parc national du Lac Manyara. Déjeuner pique-nique dans le parc. En fin d'après-midi, sortie du parc et transfert vers la région de Karatu. Idéalement situé (à seulement 8 km de l'entrée du NCA), le Bashay Rift Lodge est construit au sommet d'une colline en plein cœur d'une plantation de caféiers et bénéficie d'une vue imprenable (360°) sur la région qui s'étend des contreforts du Ngorongoro jusqu'aux bords de la Rift Valley (Lake Eyasi). Le lodge est composé de 37 chambres aménagées différemment, les meilleures possibilités vous seront proposées selon que vous soyez une famille, un groupe d'amis ou un couple en voyage de noces. Le Bashay Rift Lodge propose un confort digne d'un établissement 4 étoiles.",
+      "location": {
+        "name": "Parc du Lac Manyara",
+        "latitude": -3.5333,
+        "longitude": 35.8333,
+        "type": "lake",
+        "region": "Lac Manyara"
+      },
+      "distance": 150,
+      "duration": "2h40",
+      "accommodation": {
+        "name": "Bashay Rift Lodge",
+        "description": "Lodge 4 étoiles au sommet d'une colline avec vue 360° sur le Ngorongoro et la Rift Valley",
+        "stars": 4,
+        "amenities": ["37 chambres spacieuses", "Vue panoramique 360°", "Spa", "Restaurant", "Bar", "Piscine", "Plantation de caféiers", "VTT disponibles"]
+      },
+      "activities": [
+        "Safari matinal dans le parc du Tarangire",
+        "Safari au Lac Manyara",
+        "Déjeuner pique-nique dans le parc",
+        "Observation ornithologique (plus de 400 espèces)",
+        "Massages au spa (optionnel)",
+        "Sortie en VTT dans les plantations (optionnel)",
+        "Visite de village masai (optionnel)"
+      ],
+      "wildlife": [
+        {"name": "Flamants roses", "nameFr": "Flamant rose", "nameEn": "Greater Flamingo"},
+        {"name": "Pélicans", "nameFr": "Pélican blanc", "nameEn": "Great White Pelican"},
+        {"name": "Cigognes", "nameFr": "Cigogne", "nameEn": "Stork species"},
+        {"name": "Éléphants", "nameFr": "Éléphant d'Afrique", "nameEn": "African Elephant"},
+        {"name": "Girafes", "nameFr": "Girafe Masai", "nameEn": "Masai Giraffe"},
+        {"name": "Hippopotames", "nameFr": "Hippopotame", "nameEn": "Hippopotamus"}
+      ],
+      "highlights": [
+        "Plus de 400 espèces d'oiseaux recensées",
+        "Falaises rouges et brunes de 600m (escarpement de la Rift Valley)",
+        "Premier contact de qualité avec la faune tanzanienne",
+        "Vue spectaculaire à 360° sur Ngorongoro et Rift Valley",
+        "À seulement 8 km de l'entrée du Ngorongoro Conservation Area"
+      ],
+      "parkInfo": {
+        "name": "Parc National du Lac Manyara",
+        "description": "Paradis des ornithologues avec plus de 400 espèces d'oiseaux et falaises spectaculaires",
+        "area": "330 km² (dont 230 km² de lac)",
+        "altitude": "960 mètres",
+        "established": "1960"
+      },
+      "tips": [
+        "Apportez un guide d'identification des oiseaux d'Afrique de l'Est",
+        "Les flamants roses sont plus nombreux en saison humide",
+        "Les falaises offrent des vues spectaculaires sur le lac",
+        "Profitez du spa du lodge pour une relaxation bien méritée",
+        "La plantation de caféiers mérite une visite guidée"
+      ],
+      "nextLocation": {
+        "latitude": -3.17,
+        "longitude": 35.59
+      }
+    },
+    {
+      "day": 4,
+      "title": "Cratère du Ngorongoro / Olduvai",
+      "subtitle": "Le joyau de la Tanzanie - Berceau de l'humanité",
+      "description": "Départ en milieu de matinée pour un safari dans le Cratère du Ngorongoro. Déjeuner pique-nique dans le cratère. En milieu d'après-midi, sortie du cratère et départ pour la région d'Olduvai. Arrivée au camp et départ pour une petite marche escortée de Masais pour aller admirer du haut des kopjes le coucher de soleil sur les plaines du Serengeti. D'une capacité de 17 tentes, harmonieusement disposées autour du kopjes central, le camp d'Olduvai est le point de départ (à pied) de circuits de trek : du plus simple (admirer le coucher de soleil sur les plaines du Serengeti), jusqu'à des treks de plusieurs jours. Le camp d'Olduvai s'est vu attribué en 2011 la distinction de meilleure Camp par la revue française Hôtel & Lodge. Olduvai camp reste une étape incontournable si vous souhaitez vivre une expérience inoubliable. Dans cette zone les safaris hors-pistes sont possibles et la rencontre avec les Masais reste ici naturelle et sincère.",
+      "location": {
+        "name": "Cratère du Ngorongoro",
+        "latitude": -3.17,
+        "longitude": 35.59,
+        "type": "crater",
+        "region": "Ngorongoro"
+      },
+      "distance": 70,
+      "duration": "1h10",
+      "accommodation": {
+        "name": "Olduvai Camp",
+        "description": "Camp de luxe au milieu des kopjes avec vue sur les plaines du Serengeti, distinction 'Meilleur Camp 2011'",
+        "stars": 4,
+        "amenities": ["17 tentes de luxe", "Douche chaude", "Point de départ treks", "Guides Masais", "Safaris hors-piste", "Bar", "Restaurant"]
+      },
+      "activities": [
+        "Safari dans le cratère du Ngorongoro",
+        "Déjeuner pique-nique au fond du cratère",
+        "Marche escortée de guerriers Masais",
+        "Coucher de soleil sur les plaines du Serengeti depuis les kopjes",
+        "Safaris hors-pistes",
+        "Rencontre authentique avec les Masais",
+        "Circuits de trek à pied"
+      ],
+      "wildlife": [
+        {"name": "Rhinocéros noir", "nameFr": "Rhinocéros noir", "nameEn": "Black Rhinoceros", "note": "Environ 20 individus - dernier bastion en Tanzanie du nord"},
+        {"name": "Lions", "nameFr": "Lion d'Afrique", "nameEn": "African Lion", "note": "Population la plus dense connue"},
+        {"name": "Éléphants", "nameFr": "Éléphant d'Afrique", "nameEn": "African Elephant", "note": "Vieux mâles aux défenses impressionnantes"},
+        {"name": "Buffles", "nameFr": "Buffle d'Afrique", "nameEn": "African Buffalo"},
+        {"name": "Hippopotames", "nameFr": "Hippopotame", "nameEn": "Hippopotamus"},
+        {"name": "Hyènes", "nameFr": "Hyène tachetée", "nameEn": "Spotted Hyena"},
+        {"name": "Flamants roses", "nameFr": "Flamant rose", "nameEn": "Greater Flamingo"}
+      ],
+      "highlights": [
+        "Plus grande caldeira volcanique intacte au monde",
+        "19.2 km de diamètre (taille de Paris intra-muros)",
+        "610 mètres de profondeur, 304 km² de superficie",
+        "Dernier bastion du rhinocéros noir en Tanzanie du nord",
+        "Plus forte densité de prédateurs mammifères d'Afrique",
+        "Joyau sans égal des safaris en Tanzanie",
+        "Vue spectaculaire sur les plaines du Serengeti depuis les kopjes"
+      ],
+      "parkInfo": {
+        "name": "Cratère du Ngorongoro",
+        "description": "Plus grande caldeira intacte au monde, sanctuaire unique de la faune africaine",
+        "area": "304 km²",
+        "altitude": "2286 mètres (bord) - 1700 mètres (fond)",
+        "established": "1959 (Ngorongoro Conservation Area)"
+      },
+      "tips": [
+        "Préparez-vous à une descente vertigineuse de 610 mètres dans le cratère",
+        "Le fond du cratère peut être froid le matin - apportez une veste",
+        "C'est l'un des meilleurs endroits au monde pour voir des rhinocéros noirs",
+        "Les marécages abritent des éléphants aux défenses géantes",
+        "La marche avec les Masais est une expérience culturelle unique",
+        "Le coucher de soleil depuis les kopjes est inoubliable"
+      ],
+      "nextLocation": {
+        "latitude": -2.45,
+        "longitude": 34.8
+      }
+    },
+    {
+      "day": 5,
+      "title": "Olduvai / Serengeti Central (Seronera)",
+      "subtitle": "Le plus célèbre des parcs - Migration spectaculaire",
+      "description": "Départ après le petit-déjeuner pour une journée de safari la région centrale du parc du Serengeti. Déjeuner pique-nique. En fin d'après-midi, court transfert pour rejoindre votre camp. Ce camp semi permanent est installé au cœur du Serengeti pour la saison est le prolongement parfait d'une journée de safari. Les 16 tentes offrent tout le confort nécessaire (sanitaire attenant, douche chaude, lavabo, électricité solaire). Ici l'harmonie avec la nature et l'expérience d'une nuit en pleine brousse prévalent sur le confort… Ambiance conviviale avec un dîner servi sous une grande tente. Fin de soirée, au bar (très cosy) ou à la lumière des lampes à pétrole autour d'un feu de camp. Ou bien au calme de l'avancée de votre tente, regagnée sous la garde d'un guerrier Massaï.",
+      "location": {
+        "name": "Serengeti Central (Seronera)",
+        "latitude": -2.45,
+        "longitude": 34.8,
+        "type": "park",
+        "region": "Serengeti"
+      },
+      "distance": 130,
+      "duration": "2h30",
+      "accommodation": {
+        "name": "Ronjo Camp",
+        "description": "Camp semi-permanent au cœur du Serengeti avec ambiance authentique de safari en brousse",
+        "stars": 3,
+        "amenities": ["16 tentes confortables", "Sanitaire attenant", "Douche chaude", "Électricité solaire", "Bar cosy", "Feu de camp", "Garde Massaï"]
+      },
+      "activities": [
+        "Safari dans la région centrale du Serengeti (Seronera)",
+        "Déjeuner pique-nique en pleine brousse",
+        "Observation de la grande migration (selon la saison)",
+        "Dîner sous grande tente",
+        "Soirée au bar ou autour du feu de camp avec lampes à pétrole",
+        "Nuit authentique en pleine brousse sous protection Massaï"
+      ],
+      "wildlife": [
+        {"name": "Gnous", "nameFr": "Gnou bleu", "nameEn": "Blue Wildebeest", "note": "Migration annuelle de millions d'individus"},
+        {"name": "Zèbres", "nameFr": "Zèbre des plaines", "nameEn": "Plains Zebra"},
+        {"name": "Gazelles", "nameFr": "Gazelle de Thomson", "nameEn": "Thomson's Gazelle"},
+        {"name": "Buffles", "nameFr": "Buffle d'Afrique", "nameEn": "African Buffalo"},
+        {"name": "Éléphants", "nameFr": "Éléphant d'Afrique", "nameEn": "African Elephant"},
+        {"name": "Girafes", "nameFr": "Girafe Masai", "nameEn": "Masai Giraffe"},
+        {"name": "Lions", "nameFr": "Lion d'Afrique", "nameEn": "African Lion"},
+        {"name": "Léopards", "nameFr": "Léopard d'Afrique", "nameEn": "African Leopard"},
+        {"name": "Guépards", "nameFr": "Guépard", "nameEn": "Cheetah"}
+      ],
+      "highlights": [
+        "Le plus ancien et le plus célèbre des parcs tanzaniens",
+        "14.763 km² (presque 2 fois la Corse)",
+        "Migration annuelle spectaculaire de 6 millions de sabots",
+        "Spectacle permanent de la lutte prédateurs vs proies",
+        "Plus de 500 espèces d'oiseaux",
+        "Plus de 100 espèces de bousiers",
+        "Biotopes très différents : plaines, kopjes, forêts, rivières"
+      ],
+      "parkInfo": {
+        "name": "Parc National du Serengeti",
+        "description": "Le plus célèbre parc d'Afrique, théâtre de la grande migration annuelle",
+        "area": "14.763 km²",
+        "altitude": "920 à 1850 mètres",
+        "established": "1951"
+      },
+      "tips": [
+        "Février-mars est la période du vêlage dans la région de Ndutu",
+        "Les fauves sont très actifs tôt le matin et en fin d'après-midi",
+        "La région de Seronera offre d'excellentes opportunités toute l'année",
+        "Préparez-vous à une expérience authentique en pleine brousse",
+        "Les nuits sous les étoiles africaines sont magiques",
+        "Écoutez les sons de la brousse depuis votre tente"
+      ],
+      "nextLocation": {
+        "latitude": -2.45,
+        "longitude": 34.8
+      }
+    },
+    {
+      "day": 6,
+      "title": "Serengeti (Seronera)",
+      "subtitle": "Journée complète au cœur du Serengeti",
+      "description": "Grande journée de safari dans le parc national du Serengeti. Pique-nique en brousse ou possibilité de revenir au camp pour le déjeuner. Cette journée complète vous permet d'explorer en profondeur les différents écosystèmes du Serengeti central, des plaines ouvertes aux forêts d'acacias, en passant par les kopjes rocheux où se reposent les lions.",
+      "location": {
+        "name": "Serengeti Central (Seronera)",
+        "latitude": -2.45,
+        "longitude": 34.8,
+        "type": "park",
+        "region": "Serengeti"
+      },
+      "distance": 0,
+      "duration": "0",
+      "accommodation": {
+        "name": "Ronjo Camp",
+        "description": "Camp semi-permanent au cœur du Serengeti",
+        "stars": 3,
+        "amenities": ["16 tentes confortables", "Sanitaire attenant", "Douche chaude", "Électricité solaire", "Bar cosy", "Feu de camp"]
+      },
+      "activities": [
+        "Grande journée de safari dans le Serengeti",
+        "Pique-nique en pleine brousse",
+        "Observation intensive de la faune",
+        "Exploration des kopjes rocheux",
+        "Suivi des fauves en chasse",
+        "Soirée détente au camp"
+      ],
+      "wildlife": [
+        {"name": "Gnous", "nameFr": "Gnou bleu", "nameEn": "Blue Wildebeest"},
+        {"name": "Zèbres", "nameFr": "Zèbre des plaines", "nameEn": "Plains Zebra"},
+        {"name": "Gazelles", "nameFr": "Gazelle de Thomson", "nameEn": "Thomson's Gazelle"},
+        {"name": "Buffles", "nameFr": "Buffle d'Afrique", "nameEn": "African Buffalo"},
+        {"name": "Éléphants", "nameFr": "Éléphant d'Afrique", "nameEn": "African Elephant"},
+        {"name": "Girafes", "nameFr": "Girafe Masai", "nameEn": "Masai Giraffe"},
+        {"name": "Lions", "nameFr": "Lion d'Afrique", "nameEn": "African Lion"},
+        {"name": "Léopards", "nameFr": "Léopard d'Afrique", "nameEn": "African Leopard"},
+        {"name": "Guépards", "nameFr": "Guépard", "nameEn": "Cheetah"}
+      ],
+      "highlights": [
+        "Journée complète pour explorer le Serengeti à votre rythme",
+        "Flexibilité pour déjeuner en brousse ou au camp",
+        "Observation intensive de la faune",
+        "Possibilité d'assister à des scènes de chasse",
+        "Exploration des différents biotopes"
+      ],
+      "tips": [
+        "Partez tôt le matin pour profiter de la fraîcheur",
+        "Les kopjes rocheux abritent souvent des léopards",
+        "Soyez patient - les meilleures observations nécessitent du temps",
+        "Demandez à votre guide de vous emmener dans des zones différentes",
+        "Profitez de cette journée pour prendre de magnifiques photos"
+      ],
+      "nextLocation": {
+        "latitude": -2.9667,
+        "longitude": 34.8667
+      }
+    },
+    {
+      "day": 7,
+      "title": "Serengeti / Ndutu / Karatu",
+      "subtitle": "Grande migration - Royaume des guépards",
+      "description": "Dernier safari matinal dans le parc national du Serengeti, puis départ et continuation de votre journée de safari dans la région de Ndutu qui à cette période de l'année la région devient le théâtre d'un phénomène spectaculaire avec la grande migration des gnous qui s'étale sur des kilomètres. Déjeuner pique-nique durant le safari. Dans l'après-midi sortie de la NCA et départ pour Karatu, arrivée au lodge en fin d'après-midi. La région de Ndutu fait partie de l'aire de conservation du Ngorongoro. Elle se situe à l'Ouest, non loin du parc national du Serengeti, dans le chemin de la grande migration. La région de Ndutu est couverte d'acacias, d'une steppe buissonnante et également de lacs sodés : les lacs Ndutu et Masek. La meilleure période pour des safaris dans cette zone se situe de janvier à mars : cette région devient le théâtre d'un phénomène spectaculaire avec la grande migration des Gnous qui s'étale sur des kilomètres. Elle est surtout célèbre pour sa population de guépard qui a été sujet à de nombreux documentaires.",
+      "location": {
+        "name": "Région de Ndutu",
+        "latitude": -2.9667,
+        "longitude": 34.8667,
+        "type": "park",
+        "region": "Ndutu"
+      },
+      "distance": 150,
+      "duration": "3h30",
+      "accommodation": {
+        "name": "Bashay Rift Lodge",
+        "description": "Retour au lodge 4 étoiles avec vue 360° sur le Ngorongoro et la Rift Valley",
+        "stars": 4,
+        "amenities": ["37 chambres spacieuses", "Vue panoramique 360°", "Spa", "Restaurant", "Piscine"]
+      },
+      "activities": [
+        "Safari matinal dans le Serengeti",
+        "Safari dans la région de Ndutu",
+        "Observation de la grande migration des gnous",
+        "Déjeuner pique-nique durant le safari",
+        "Observation des guépards",
+        "Transfert retour vers Karatu"
+      ],
+      "wildlife": [
+        {"name": "Gnous", "nameFr": "Gnou bleu", "nameEn": "Blue Wildebeest", "note": "Grande migration - des milliers de têtes"},
+        {"name": "Guépards", "nameFr": "Guépard", "nameEn": "Cheetah", "note": "Population célèbre, sujets de nombreux documentaires"},
+        {"name": "Zèbres", "nameFr": "Zèbre des plaines", "nameEn": "Plains Zebra"},
+        {"name": "Lions", "nameFr": "Lion d'Afrique", "nameEn": "African Lion"},
+        {"name": "Hyènes", "nameFr": "Hyène tachetée", "nameEn": "Spotted Hyena"}
+      ],
+      "highlights": [
+        "Grande migration spectaculaire (janvier-mars)",
+        "Population célèbre de guépards de Ndutu",
+        "Région couverte d'acacias et de steppe buissonnante",
+        "Lacs sodés de Ndutu et Masek",
+        "Chemin de la grande migration",
+        "Phénomène naturel s'étalant sur des kilomètres",
+        "Nombreux documentaires tournés dans cette région"
+      ],
+      "parkInfo": {
+        "name": "Région de Ndutu (Ngorongoro Conservation Area)",
+        "description": "Zone de migration célèbre pour ses guépards et le vêlage des gnous",
+        "area": "Partie de la NCA - 8292 km²",
+        "altitude": "1700 mètres",
+        "established": "1959 (NCA)"
+      },
+      "tips": [
+        "Février-mars : période du vêlage - spectacle extraordinaire",
+        "Les guépards sont très actifs dans les plaines ouvertes de Ndutu",
+        "Les lacs sodés attirent de nombreux flamants roses",
+        "Cette région offre d'excellentes opportunités photographiques",
+        "Préparez-vous à voir des milliers de gnous et zèbres",
+        "Les prédateurs sont très présents durant la migration"
+      ],
+      "nextLocation": {
+        "latitude": -3.35,
+        "longitude": 35.6667
+      }
+    },
+    {
+      "day": 8,
+      "title": "Karatu / Arusha / Zanzibar",
+      "subtitle": "Transition vers le paradis balnéaire",
+      "description": "Départ dans la matinée pour Arusha. Déjeuner au Blue Heron Restaurant. Dans l'après-midi, transfert pour l'aéroport d'Arusha afin d'embarquer sur un vol régulier à destination de l'île de Zanzibar. Arrivée à Zanzibar, accueil et transfert pour rejoindre votre hôtel. Le Karafuu Beach Resort & Spa est situé sur la côte Est de Zanzibar, sur une plage de sable blanc bordée de palmiers. Ses 150 chambres sont spacieuses et climatisées avec une belle véranda meublée, toutes décorées dans un style traditionnel et présentent un bon niveau de confort : terrasse, lit à moustiquaire, téléphone, minibar, salle de bains avec sèche-cheveux, coffre-fort, connexion Wifi… L'établissement comporte 3 restaurants servant des repas sous forme de buffets ou de menus à la carte. Cet hôtel propose un excellent rapport qualité/prix et toute la gamme de service d'un 4 étoiles : centre de plongée, boutiques, courts de tennis, gymnase et spa, 3 piscines où des transats sont mis à votre disposition.",
+      "location": {
+        "name": "Zanzibar - Karafuu Beach Resort",
+        "latitude": -6.1659,
+        "longitude": 39.188,
+        "type": "beach",
+        "region": "Zanzibar"
+      },
+      "distance": 550,
+      "duration": "1h30 vol",
+      "accommodation": {
+        "name": "Karafuu Beach Resort & Spa",
+        "description": "Resort 4 étoiles sur plage de sable blanc avec services complets",
+        "stars": 4,
+        "amenities": ["150 chambres climatisées", "3 restaurants", "3 piscines", "Centre de plongée", "Spa", "Tennis", "Gymnase", "Wifi", "Plage privée"]
+      },
+      "activities": [
+        "Transfert Karatu vers Arusha",
+        "Déjeuner au Blue Heron Restaurant à Arusha",
+        "Vol domestique Arusha-Zanzibar",
+        "Accueil à l'aéroport de Zanzibar",
+        "Installation au resort",
+        "Première découverte de la plage de sable blanc",
+        "Relaxation en bord de mer"
+      ],
+      "wildlife": [],
+      "highlights": [
+        "Transition du safari vers le paradis balnéaire",
+        "Arrivée à Zanzibar, l'île aux épices",
+        "Côte Est de Zanzibar avec plages de sable blanc",
+        "Plage bordée de palmiers",
+        "Resort 4 étoiles avec excellent rapport qualité/prix",
+        "Services complets d'un grand hôtel"
+      ],
+      "tips": [
+        "Profitez du vol pour admirer la côte tanzanienne",
+        "Zanzibar est à 1h30 de vol d'Arusha",
+        "La côte Est offre des plages magnifiques et moins touristiques",
+        "Le resort propose de nombreuses activités nautiques",
+        "Explorez les boutiques d'épices locales",
+        "Goûtez à la cuisine zanzibarite mélange swahili-arabe-indien"
+      ],
+      "nextLocation": {
+        "latitude": -6.1659,
+        "longitude": 39.188
+      }
+    },
+    {
+      "day": 9,
+      "title": "Zanzibar",
+      "subtitle": "Détente à l'île aux épices",
+      "description": "Profitez de 2 jours entiers sur l'île aux épices. Vous pourrez profiter des merveilleuses plages et des nombreuses activités proposées sur l'île (avec supplément). Zanzibar, surnommée l'île aux épices, offre un mélange unique de culture swahilie, d'histoire arabe et de plages paradisiaques. Profitez de cette journée pour vous détendre après une semaine de safari intense.",
+      "location": {
+        "name": "Zanzibar - Karafuu Beach Resort",
+        "latitude": -6.1659,
+        "longitude": 39.188,
+        "type": "beach",
+        "region": "Zanzibar"
+      },
+      "distance": 0,
+      "duration": "0",
+      "accommodation": {
+        "name": "Karafuu Beach Resort & Spa",
+        "description": "Resort 4 étoiles en demi-pension",
+        "stars": 4,
+        "amenities": ["Chambre Cottage", "Demi-pension", "Plage privée", "3 piscines", "Spa", "Activités nautiques"]
+      },
+      "activities": [
+        "Farniente sur la plage de sable blanc",
+        "Baignade dans l'océan Indien",
+        "Plongée sous-marine ou snorkeling (optionnel)",
+        "Sports nautiques (optionnel)",
+        "Massage au spa (optionnel)",
+        "Tennis (optionnel)",
+        "Détente au bord de la piscine",
+        "Excursion à Stone Town (optionnel)",
+        "Tour des épices (optionnel)"
+      ],
+      "wildlife": [
+        {"name": "Poissons tropicaux", "nameFr": "Faune marine", "nameEn": "Tropical fish"},
+        {"name": "Dauphins", "nameFr": "Dauphins", "nameEn": "Dolphins"},
+        {"name": "Tortues marines", "nameFr": "Tortues vertes", "nameEn": "Green Sea Turtle"}
+      ],
+      "highlights": [
+        "Jour de repos complet après le safari",
+        "L'île aux épices - patrimoine culturel unique",
+        "Plages paradisiaques de sable blanc",
+        "Eaux turquoises de l'océan Indien",
+        "Culture swahilie fascinante",
+        "Nombreuses activités disponibles"
+      ],
+      "tips": [
+        "Protégez-vous du soleil - l'index UV est très élevé à Zanzibar",
+        "Les marées sont importantes - consultez les horaires pour la baignade",
+        "Stone Town mérite une visite (30 min de trajet)",
+        "Le tour des épices est une expérience culturelle enrichissante",
+        "Les eaux sont parfaites pour le snorkeling",
+        "Goûtez au poisson frais grillé sur la plage"
+      ],
+      "nextLocation": {
+        "latitude": -6.1659,
+        "longitude": 39.188
+      }
+    },
+    {
+      "day": 10,
+      "title": "Zanzibar",
+      "subtitle": "Deuxième journée de détente",
+      "description": "Profitez de 2 jours entiers sur l'île aux épices. Vous pourrez profiter des merveilleuses plages et des nombreuses activités proposées sur l'île (avec supplément). Cette deuxième journée complète vous permet d'explorer d'autres aspects de Zanzibar ou simplement de continuer à vous relaxer.",
+      "location": {
+        "name": "Zanzibar - Karafuu Beach Resort",
+        "latitude": -6.1659,
+        "longitude": 39.188,
+        "type": "beach",
+        "region": "Zanzibar"
+      },
+      "distance": 0,
+      "duration": "0",
+      "accommodation": {
+        "name": "Karafuu Beach Resort & Spa",
+        "description": "Resort 4 étoiles en demi-pension",
+        "stars": 4,
+        "amenities": ["Chambre Cottage", "Demi-pension", "Plage privée", "3 piscines", "Spa"]
+      },
+      "activities": [
+        "Farniente sur la plage",
+        "Baignade",
+        "Plongée ou snorkeling (optionnel)",
+        "Sports nautiques (optionnel)",
+        "Spa et massages (optionnel)",
+        "Tennis (optionnel)",
+        "Piscine",
+        "Prison Island - île aux tortues (optionnel)",
+        "Safari Blue en dhow traditionnel (optionnel)"
+      ],
+      "wildlife": [
+        {"name": "Tortues géantes", "nameFr": "Tortues géantes d'Aldabra", "nameEn": "Aldabra Giant Tortoise", "note": "Sur Prison Island"},
+        {"name": "Poissons tropicaux", "nameFr": "Faune marine", "nameEn": "Tropical fish"},
+        {"name": "Dauphins", "nameFr": "Grands dauphins", "nameEn": "Bottlenose Dolphin"}
+      ],
+      "highlights": [
+        "Deuxième jour de repos complet",
+        "L'île aux épices",
+        "Plages de carte postale",
+        "Activités variées disponibles",
+        "Culture zanzibarite riche et fascinante"
+      ],
+      "tips": [
+        "Le Safari Blue est une excursion très populaire",
+        "Prison Island abrite des tortues géantes centenaires",
+        "Les boutiques du resort proposent de l'artisanat local",
+        "Profitez des restaurants pour goûter la cuisine locale",
+        "Demandez un massage traditionnel zanzibarite",
+        "C'est le moment de faire vos achats souvenirs"
+      ],
+      "nextLocation": {
+        "latitude": -6.1659,
+        "longitude": 39.188
+      }
+    },
+    {
+      "day": 11,
+      "title": "Zanzibar - Départ",
+      "subtitle": "Au revoir Tanzanie",
+      "description": "Selon vos horaires d'avion, profitez encore des plages avant votre transfert sur l'aéroport pour votre vol retour. Fin de votre safari mémorable en Tanzanie. Vous repartez avec des souvenirs inoubliables de la faune africaine, des paysages spectaculaires et de la culture tanzanienne.",
+      "location": {
+        "name": "Aéroport de Zanzibar",
+        "latitude": -6.1659,
+        "longitude": 39.188,
+        "type": "airport",
+        "region": "Zanzibar"
+      },
+      "distance": 0,
+      "duration": "0",
+      "accommodation": null,
+      "activities": [
+        "Dernière matinée à la plage",
+        "Dernière baignade dans l'océan Indien",
+        "Check-out du resort",
+        "Transfert à l'aéroport de Zanzibar",
+        "Vol retour"
+      ],
+      "wildlife": [],
+      "highlights": [
+        "Fin du safari tanzanien",
+        "Derniers moments à Zanzibar",
+        "Souvenirs inoubliables",
+        "Vol retour"
+      ],
+      "tips": [
+        "Vérifiez vos horaires de vol à l'avance",
+        "Prévoyez 3h avant le départ international",
+        "N'oubliez pas vos souvenirs et photos",
+        "Gardez de la monnaie locale pour les pourboires",
+        "Emportez un peu de sable de Zanzibar comme souvenir",
+        "Partagez vos expériences avec vos proches"
+      ],
+      "nextLocation": null
+    }
+  ]
+}

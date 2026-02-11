@@ -1,0 +1,6 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vagues -->
+  <path d="M2 12C2 12 4 10 6 10C8 10 10 12 12 12C14 12 16 10 18 10C20 10 22 12 22 12" stroke="#4A90E2" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M2 16C2 16 4 14 6 14C8 14 10 16 12 16C14 16 16 14 18 14C20 14 22 16 22 16" stroke="#4A90E2" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M2 20C2 20 4 18 6 18C8 18 10 20 12 20C14 20 16 18 18 18C20 18 22 20 22 20" stroke="#4A90E2" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

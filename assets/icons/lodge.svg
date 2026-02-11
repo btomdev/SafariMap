@@ -1,0 +1,6 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tente/Lodge -->
+  <path d="M12 3L4 10V21H20V10L12 3Z" fill="#C4A35A"/>
+  <path d="M12 3L4 10H20L12 3Z" fill="#5D4037"/>
+  <rect x="10" y="15" width="4" height="6" fill="#5D4037"/>
+</svg>
