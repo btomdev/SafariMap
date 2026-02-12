@@ -11,7 +11,6 @@ export default class extends Controller {
         this.isCollapsed = false;
         this.currentDayCard = null;
         this.expandedCard = null;
-        this._setupWildlifeTagScroll();
         this._setupGalleries();
     }
 
@@ -27,7 +26,7 @@ export default class extends Controller {
     }
 
     selectDay(event) {
-        const card = event.currentTarget;
+        const card = event.currentTarget.closest('.day-card');
         const dayNumber = parseInt(card.dataset.day);
         const lat = parseFloat(card.dataset.lat);
         const lng = parseFloat(card.dataset.lng);
@@ -131,68 +130,7 @@ export default class extends Controller {
         }, 400);
     }
 
-    // Wildlife tag hover scroll: measures real overflow and animates text-indent
-    _setupWildlifeTagScroll() {
-        this.element.addEventListener('mouseover', (e) => {
-            const tag = e.target.closest('.wildlife-tag');
-            if (!tag || tag._scrolling) return;
-
-            const overflow = tag.scrollWidth - tag.clientWidth;
-            if (overflow <= 0) return;
-
-            tag._scrolling = true;
-            tag.classList.add('scrolling');
-
-            // Duration proportional to overflow: ~50px/s, min 0.8s
-            const duration = Math.max(0.8, overflow / 50);
-
-            // Force reflow so browser registers the starting state
-            tag.style.transition = 'none';
-            tag.style.textIndent = '0px';
-            tag.getBoundingClientRect();
-
-            // Phase 1: scroll left
-            tag.style.transition = `text-indent ${duration}s ease-in-out`;
-            tag.style.textIndent = `-${overflow}px`;
-
-            const onScrolled = () => {
-                tag.removeEventListener('transitionend', onScrolled);
-                if (!tag._scrolling) return;
-
-                // Pause briefly at the end
-                setTimeout(() => {
-                    if (!tag._scrolling) return;
-
-                    // Phase 2: scroll back
-                    tag.style.transition = `text-indent ${duration}s ease-in-out`;
-                    tag.style.textIndent = '0px';
-
-                    const onBack = () => {
-                        tag.removeEventListener('transitionend', onBack);
-                        this._resetTag(tag);
-                    };
-                    tag.addEventListener('transitionend', onBack);
-                }, 400);
-            };
-            tag.addEventListener('transitionend', onScrolled);
-        });
-
-        this.element.addEventListener('mouseout', (e) => {
-            const tag = e.target.closest('.wildlife-tag');
-            if (!tag) return;
-            if (tag.contains(e.relatedTarget)) return;
-            this._resetTag(tag);
-        });
-    }
-
-    _resetTag(tag) {
-        tag._scrolling = false;
-        tag.classList.remove('scrolling');
-        tag.style.transition = '';
-        tag.style.textIndent = '';
-    }
-
-    // Gallery: sync dots with horizontal scroll and enable dot click navigation
+    // Gallery: sync dots with horizontal scroll, dot click, and arrow navigation
     _setupGalleries() {
         this.element.addEventListener('scroll', (e) => {
             const track = e.target.closest('.detail-gallery-track');
@@ -214,20 +152,36 @@ export default class extends Controller {
             });
         }, true);
 
+        // Dot navigation
         this.element.addEventListener('click', (e) => {
             const dot = e.target.closest('.detail-gallery-dot');
-            if (!dot) return;
+            if (dot) {
+                const gallery = dot.closest('.detail-gallery');
+                const index = parseInt(dot.dataset.index);
+                const track = gallery.querySelector('.detail-gallery-track');
+                const slide = track.querySelectorAll('.detail-gallery-slide')[index];
+                if (slide) {
+                    track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+                }
+                return;
+            }
 
-            const index = parseInt(dot.dataset.index);
-            const gallery = dot.closest('.detail-gallery');
-            const track = gallery.querySelector('.detail-gallery-track');
-            const slide = track.querySelectorAll('.detail-gallery-slide')[index];
+            // Arrow navigation
+            const arrow = e.target.closest('.detail-gallery-arrow');
+            if (arrow) {
+                const gallery = arrow.closest('.detail-gallery');
+                const track = gallery.querySelector('.detail-gallery-track');
+                const slides = track.querySelectorAll('.detail-gallery-slide');
+                if (slides.length === 0) return;
 
-            if (slide) {
-                track.scrollTo({
-                    left: slide.offsetLeft,
-                    behavior: 'smooth'
-                });
+                const slideWidth = slides[0].offsetWidth;
+                const currentIndex = Math.round(track.scrollLeft / slideWidth);
+                const isPrev = arrow.classList.contains('detail-gallery-prev');
+                const nextIndex = isPrev
+                    ? (currentIndex - 1 + slides.length) % slides.length
+                    : (currentIndex + 1) % slides.length;
+
+                track.scrollTo({ left: slides[nextIndex].offsetLeft, behavior: 'smooth' });
             }
         });
     }

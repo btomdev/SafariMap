@@ -404,7 +404,7 @@
       ],
       "wildlife": [
         {"name": "Gnous", "nameFr": "Gnou bleu", "nameEn": "Blue Wildebeest", "note": "Grande migration - des milliers de têtes"},
-        {"name": "Guépards", "nameFr": "Guépard", "nameEn": "Cheetah", "note": "Population célèbre, sujets de nombreux documentaires"},
+        {"name": "Guépards", "nameFr": "Guépard", "nameEn": "Cheetah", "note": "Population célèbre"},
         {"name": "Zèbres", "nameFr": "Zèbre des plaines", "nameEn": "Plains Zebra"},
         {"name": "Lions", "nameFr": "Lion d'Afrique", "nameEn": "African Lion"},
         {"name": "Hyènes", "nameFr": "Hyène tachetée", "nameEn": "Spotted Hyena"}
@@ -415,8 +415,7 @@
         "Région couverte d'acacias et de steppe buissonnante",
         "Lacs sodés de Ndutu et Masek",
         "Chemin de la grande migration",
-        "Phénomène naturel s'étalant sur des kilomètres",
-        "Nombreux documentaires tournés dans cette région"
+        "Phénomène naturel s'étalant sur des kilomètres"
       ],
       "parkInfo": {
         "name": "Région de Ndutu (Ngorongoro Conservation Area)",

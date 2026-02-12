@@ -368,10 +368,36 @@ body {
     transform: rotate(180deg);
 }
 
-/* Collapsed state: show a floating re-open button */
-.safari-panel.collapsed + .panel-reopen,
+/* Floating re-open button (visible when panel is collapsed) */
 .panel-reopen {
     display: none;
+    position: absolute;
+    top: var(--space-lg);
+    left: var(--space-lg);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 251, 245, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(196, 163, 90, 0.25);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    color: var(--safari-brun);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all var(--transition-base);
+}
+
+.panel-reopen:hover {
+    background: rgba(255, 251, 245, 1);
+    box-shadow: var(--shadow-lg);
+    color: var(--safari-ocre);
+}
+
+.safari-panel.collapsed ~ .panel-reopen {
+    display: flex;
 }
 
 /* Day Cards Container */
@@ -587,7 +613,7 @@ body {
     max-height: 50vh;
     scrollbar-width: thin;
     scrollbar-color: var(--safari-ocre) transparent;
-    padding-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
 }
 
 .day-card-details-inner::-webkit-scrollbar {
@@ -612,9 +638,18 @@ body {
 
 .detail-description {
     font-size: 0.813rem;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--safari-brun);
     opacity: 0.8;
+    margin-top: var(--space-sm);
+}
+
+.detail-description p {
+    margin: 0 0 0.4em;
+}
+
+.detail-description p:last-child {
+    margin-bottom: 0;
 }
 
 .detail-heading {
@@ -685,10 +720,6 @@ body {
     text-overflow: ellipsis;
 }
 
-.wildlife-tag.scrolling {
-    text-overflow: clip;
-}
-
 /* Highlights */
 .detail-highlights {
     list-style: none;
@@ -721,7 +752,7 @@ body {
     background: rgba(196, 163, 90, 0.05);
     border-radius: 8px;
     padding: var(--space-md) var(--space-lg) !important;
-    margin: 0 var(--space-md) var(--space-lg);
+    margin: 0 var(--space-md) var(--space-sm);
 }
 
 /* =========================================
@@ -761,6 +792,46 @@ body {
     height: 160px;
     object-fit: cover;
     display: block;
+}
+
+/* Gallery Arrow Buttons */
+.detail-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(calc(-50% - 8px));
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    border: none;
+    border-radius: 50%;
+    color: var(--safari-brun);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+    z-index: 2;
+    opacity: 0;
+}
+
+.detail-gallery:hover .detail-gallery-arrow {
+    opacity: 1;
+}
+
+.detail-gallery-arrow:hover {
+    background: white;
+    box-shadow: var(--shadow-md);
+    color: var(--safari-ocre);
+}
+
+.detail-gallery-prev {
+    left: 6px;
+}
+
+.detail-gallery-next {
+    right: 6px;
 }
 
 .detail-gallery-dots {

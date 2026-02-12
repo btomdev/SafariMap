@@ -72,15 +72,15 @@
         <div class="day-cards" data-sidebar-target="cardContainer">
             {% for day in days %}
             <article class="day-card"
-                     data-action="click->sidebar#selectDay mouseover->sidebar#highlightDay mouseout->sidebar#unhighlightDay"
+                     data-action="mouseover->sidebar#highlightDay mouseout->sidebar#unhighlightDay"
                      data-sidebar-target="card"
                      data-day="{{ day.day }}"
                      data-lat="{{ day.latitude }}"
                      data-lng="{{ day.longitude }}"
                      style="animation-delay: {{ loop.index0 * 0.04 }}s">
 
-                {# Card Summary (always visible) #}
-                <div class="day-card-summary">
+                {# Card Summary (always visible — click only here) #}
+                <div class="day-card-summary" data-action="click->sidebar#selectDay">
                     <div class="day-card-number">
                         <span>{{ day.day }}</span>
                     </div>
@@ -126,6 +126,16 @@
                                 {% endfor %}
                             </div>
                             {% if day.images|length > 1 %}
+                            <button class="detail-gallery-arrow detail-gallery-prev" aria-label="Image precedente">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button class="detail-gallery-arrow detail-gallery-next" aria-label="Image suivante">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
                             <div class="detail-gallery-dots">
                                 {% for image in day.images %}
                                 <span class="detail-gallery-dot{{ loop.first ? ' active' : '' }}" data-index="{{ loop.index0 }}"></span>
@@ -139,7 +149,13 @@
                     {# Description #}
                     {% if day.description %}
                     <div class="detail-section">
-                        <p class="detail-description">{{ day.description }}</p>
+                        <div class="detail-description">
+                            {% for paragraph in day.description|split('\n') %}
+                                {% if paragraph|trim is not empty %}
+                                <p>{{ paragraph }}</p>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
                     </div>
                     {% endif %}
 
@@ -218,6 +234,15 @@
             {% endfor %}
         </div>
     </aside>
+
+    {# Reopen button (visible only when panel is collapsed) #}
+    <button class="panel-reopen"
+            data-action="click->sidebar#toggle"
+            aria-label="Afficher le panneau">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </button>
 </div>
 
 {# Safari Days Data for JavaScript #}

@@ -318,7 +318,7 @@ class SafariDayFixtures extends Fixture
                 ],
                 'wildlife' => [
                     'Grande migration des gnous (des kilomètres)',
-                    'Guépards (population célèbre, sujets de nombreux documentaires)',
+                    'Guépards (population célèbre)',
                     'Faune du Serengeti'
                 ],
                 'highlights' => [
@@ -328,8 +328,7 @@ class SafariDayFixtures extends Fixture
                     'Couverte d\'acacias et steppe buissonnante',
                     'Lacs sodés: Ndutu et Masek',
                     'Chemin de la grande migration',
-                    'Phénomène spectaculaire s\'étalant sur des kilomètres',
-                    'Sujets de nombreux documentaires'
+                    'Phénomène spectaculaire s\'étalant sur des kilomètres'
                 ],
                 'parkName' => 'Région de Ndutu',
                 'parkDescription' => 'Aire de conservation du Ngorongoro (Ouest, près du Serengeti). Dans le chemin de la grande migration. Meilleure période: janvier à mars. Couverte d\'acacias et steppe buissonnante. Lacs sodés: Ndutu et Masek. Population célèbre de guépards (sujets de nombreux documentaires).',
@@ -403,6 +402,8 @@ class SafariDayFixtures extends Fixture
                 'nextLongitude' => 39.1880,
                 'images' => [
                     ['src' => '/images/safari/day9-zanzibar-dhow.png', 'alt' => 'Zanzibar - Plage et dhow traditionnel'],
+                    ['src' => '/images/safari/day9-stone-town.jpg', 'alt' => 'Stone Town - Ruelles et portes sculptées'],
+                    ['src' => '/images/safari/day9-spice-market.jpg', 'alt' => 'Marché aux épices de Zanzibar'],
                 ],
             ],
             [
@@ -433,6 +434,10 @@ class SafariDayFixtures extends Fixture
                 ],
                 'nextLatitude' => null,
                 'nextLongitude' => null,
+                'images' => [
+                    ['src' => '/images/safari/day10-nungwi-beach.jpg', 'alt' => 'Plage de Nungwi - Eau turquoise'],
+                    ['src' => '/images/safari/day10-rock-restaurant.jpg', 'alt' => 'The Rock Restaurant - Lieu emblématique'],
+                ],
             ],
             [
                 'day' => 11,
@@ -457,6 +462,10 @@ class SafariDayFixtures extends Fixture
                 ],
                 'nextLatitude' => null,
                 'nextLongitude' => null,
+                'images' => [
+                    ['src' => '/images/safari/day11-beach-sunset.jpg', 'alt' => 'Coucher de soleil sur la plage de Zanzibar'],
+                    ['src' => '/images/safari/day11-zanzibar-aerial.jpg', 'alt' => 'Vue aérienne côte de Zanzibar'],
+                ],
             ],
         ];
     }
