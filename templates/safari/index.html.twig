@@ -49,11 +49,17 @@
           data-map-target="map">
     </main>
 
-    {# Floating Sidebar Panel #}
-    <aside class="safari-panel"
-           data-controller="panel"
+    {# Floating Sidebar Panel / Bottom Sheet on mobile #}
+    <aside class="safari-panel panel--half"
+           data-controller="panel bottom-sheet"
            data-sidebar-target="sidebar"
-           data-map-target="sidebar">
+           data-map-target="sidebar"
+           data-bottom-sheet-target="sheet">
+
+        {# Bottom Sheet Handle (mobile only, hidden on desktop via CSS) #}
+        <div class="bottom-sheet-handle" data-bottom-sheet-target="handle">
+            <div class="bottom-sheet-handle-bar"></div>
+        </div>
 
         {# Panel Header #}
         <div class="panel-header">

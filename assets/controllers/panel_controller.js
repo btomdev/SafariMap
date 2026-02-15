@@ -50,6 +50,21 @@ export default class extends Controller {
         if (this.hasSubtitleTarget && subtitle) {
             this.subtitleTarget.textContent = subtitle;
         }
+
+        // On mobile, expand bottom sheet to half if peeked
+        if (this._isMobile()) {
+            const el = document.querySelector('[data-controller~="bottom-sheet"]');
+            if (el) {
+                const bottomSheet = this.application.getControllerForElementAndIdentifier(el, 'bottom-sheet');
+                if (bottomSheet && bottomSheet.currentState === 'peek') {
+                    bottomSheet.half();
+                }
+            }
+        }
+    }
+
+    _isMobile() {
+        return window.innerWidth < 768;
     }
 
     toggleSection(event) {

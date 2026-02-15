@@ -66,6 +66,11 @@ export default class extends Controller {
             const group = L.featureGroup(this.markers);
             this.map.fitBounds(group.getBounds().pad(0.1));
         }
+
+        // Listen for bottom sheet state changes to invalidate map size
+        this.element.addEventListener('bottom-sheet:stateChanged', () => {
+            setTimeout(() => this.map.invalidateSize(), 350);
+        });
     }
 
     addMarkersAndRoutes() {
@@ -105,6 +110,7 @@ export default class extends Controller {
             marker.on('click', () => {
                 this.selectDay(day.day);
                 this.syncSidebar(day.day);
+                this._expandBottomSheetIfPeeked();
             });
 
             this.markers.push(marker);
@@ -239,6 +245,16 @@ export default class extends Controller {
         const markerElement = document.querySelector(`.safari-marker[data-day="${dayNumber}"]`);
         if (markerElement) {
             markerElement.classList.add('active');
+        }
+    }
+
+    _expandBottomSheetIfPeeked() {
+        const el = document.querySelector('[data-controller~="bottom-sheet"]');
+        if (!el) return;
+
+        const bottomSheet = this.application.getControllerForElementAndIdentifier(el, 'bottom-sheet');
+        if (bottomSheet && bottomSheet.currentState === 'peek') {
+            bottomSheet.half();
         }
     }
 

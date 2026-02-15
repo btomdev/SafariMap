@@ -1,5 +1,6 @@
 /* =========================================
    Safari Tanzanie - Editorial Cartography
+   Mobile-First Responsive Design
    ========================================= */
 
 /* CSS Variables - Safari Palette */
@@ -38,16 +39,18 @@
     --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-expand: 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-    /* Layout */
-    --banner-height: 64px;
-    --panel-width: 400px;
+    /* Layout - Mobile defaults */
+    --banner-height: 48px;
+    --panel-width: 100%;
 }
 
 /* Reset & Base */
-* {
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
@@ -92,14 +95,14 @@ body {
 .banner-content {
     display: flex;
     align-items: center;
-    gap: var(--space-lg);
-    padding: 0 var(--space-xl);
+    gap: var(--space-sm);
+    padding: 0 var(--space-md);
     width: 100%;
 }
 
 .banner-title {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     font-weight: 700;
     color: white;
     letter-spacing: -0.01em;
@@ -113,33 +116,34 @@ body {
 
 .banner-divider {
     width: 1px;
-    height: 28px;
+    height: 24px;
     background: rgba(255, 255, 255, 0.2);
     flex-shrink: 0;
+    display: none;
 }
 
 .banner-stats {
-    display: flex;
+    display: none;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-sm);
 }
 
 .banner-stat {
     display: flex;
     align-items: baseline;
-    gap: 0.375rem;
+    gap: 0.25rem;
 }
 
 .banner-stat-value {
     font-family: var(--font-display);
-    font-size: 1.375rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--safari-ocre);
     line-height: 1;
 }
 
 .banner-stat-label {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: rgba(255, 255, 255, 0.6);
@@ -153,18 +157,23 @@ body {
     opacity: 0.5;
 }
 
+/* Hidden on mobile by default */
+.banner-dates,
+.banner-info {
+    display: none;
+    font-family: var(--font-display);
+    white-space: nowrap;
+}
+
 .banner-dates {
     font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.75);
     font-style: italic;
-    font-family: var(--font-display);
-    white-space: nowrap;
 }
 
 .banner-info {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.5);
-    white-space: nowrap;
 }
 
 /* =========================================
@@ -173,7 +182,7 @@ body {
 
 .safari-container {
     position: relative;
-    height: calc(100vh - var(--banner-height));
+    height: calc(100dvh - var(--banner-height));
     width: 100vw;
     margin-top: var(--banner-height);
     overflow: hidden;
@@ -220,23 +229,23 @@ body {
 
 .leaflet-popup-content {
     margin: 0;
-    min-width: 280px;
+    min-width: 220px;
 }
 
 .safari-popup {
-    padding: var(--space-lg);
+    padding: var(--space-md);
 }
 
 .safari-popup-header {
     display: flex;
     align-items: flex-start;
-    gap: var(--space-md);
-    margin-bottom: var(--space-md);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
 }
 
 .safari-popup-number {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--safari-ocre) 0%, var(--safari-accent) 100%);
     color: white;
@@ -244,14 +253,14 @@ body {
     align-items: center;
     justify-content: center;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 700;
     flex-shrink: 0;
 }
 
 .safari-popup-title {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--safari-brun);
     line-height: 1.3;
@@ -261,8 +270,8 @@ body {
 .safari-popup-info {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
-    font-size: 0.875rem;
+    gap: var(--space-xs);
+    font-size: 0.813rem;
 }
 
 .safari-popup-row {
@@ -284,37 +293,86 @@ body {
 }
 
 /* =========================================
-   Floating Panel (overlay on map)
+   Bottom Sheet Handle (mobile)
    ========================================= */
 
+.bottom-sheet-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    cursor: grab;
+    touch-action: none;
+    flex-shrink: 0;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.bottom-sheet-handle:active {
+    cursor: grabbing;
+}
+
+.bottom-sheet-handle-bar {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(93, 64, 55, 0.25);
+    transition: background var(--transition-fast);
+}
+
+.bottom-sheet-handle:hover .bottom-sheet-handle-bar {
+    background: rgba(93, 64, 55, 0.4);
+}
+
+/* =========================================
+   Floating Panel / Bottom Sheet
+   ========================================= */
+
+/* Mobile: Bottom sheet fixed at bottom */
 .safari-panel {
-    position: absolute;
-    top: var(--space-lg);
-    left: var(--space-lg);
-    bottom: var(--space-lg);
-    width: var(--panel-width);
-    background: rgba(255, 251, 245, 0.92);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    max-height: calc(100dvh - var(--banner-height) - 0.5rem);
+    background: rgba(255, 251, 245, 0.97);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-radius: 16px;
+    border-radius: 16px 16px 0 0;
     border: 1px solid rgba(196, 163, 90, 0.2);
-    box-shadow: var(--shadow-xl);
+    border-bottom: none;
+    box-shadow: 0 -4px 24px rgba(44, 24, 16, 0.15);
     display: flex;
     flex-direction: column;
     z-index: 1000;
-    transition: transform var(--transition-slow), opacity var(--transition-slow);
+    transition: transform 350ms cubic-bezier(0.32, 0.72, 0, 1);
     overflow: hidden;
+    will-change: transform;
 }
 
-.safari-panel.collapsed {
-    transform: translateX(calc(-100% - var(--space-lg)));
-    opacity: 0;
-    pointer-events: none;
+/* Bottom sheet states (mobile) */
+.safari-panel.panel--peek {
+    transform: translateY(calc(100% - 100px));
+}
+
+.safari-panel.panel--half {
+    transform: translateY(calc(100% - 50dvh));
+}
+
+.safari-panel.panel--full {
+    transform: translateY(0);
+}
+
+/* Disable transition during drag */
+.safari-panel.dragging {
+    transition: none;
 }
 
 /* Panel Header */
 .panel-header {
-    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    padding: var(--space-sm) var(--space-md) var(--space-xs);
     border-bottom: 1px solid rgba(196, 163, 90, 0.15);
     position: relative;
     flex-shrink: 0;
@@ -322,34 +380,35 @@ body {
 
 .panel-title {
     font-family: var(--font-display);
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--safari-brun);
     line-height: 1;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
 }
 
 .panel-subtitle {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--safari-brun);
     opacity: 0.5;
     text-transform: uppercase;
     letter-spacing: 0.06em;
 }
 
+/* Hide desktop panel-toggle on mobile */
 .panel-toggle {
+    display: none;
     position: absolute;
     top: 50%;
     right: var(--space-md);
     transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     background: rgba(196, 163, 90, 0.1);
     border: 1px solid rgba(196, 163, 90, 0.2);
     border-radius: 8px;
     color: var(--safari-brun);
     cursor: pointer;
-    display: flex;
     align-items: center;
     justify-content: center;
     transition: all var(--transition-base);
@@ -368,14 +427,14 @@ body {
     transform: rotate(180deg);
 }
 
-/* Floating re-open button (visible when panel is collapsed) */
+/* Floating re-open button — hidden on mobile, shown on desktop when collapsed */
 .panel-reopen {
     display: none;
     position: absolute;
     top: var(--space-lg);
     left: var(--space-lg);
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     background: rgba(255, 251, 245, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -396,8 +455,104 @@ body {
     color: var(--safari-ocre);
 }
 
-.safari-panel.collapsed ~ .panel-reopen {
+/* =========================================
+   Panel Tabs Navigation
+   ========================================= */
+
+.panel-tabs {
     display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(196, 163, 90, 0.15);
+    padding: 0 var(--space-xs);
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+.panel-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.panel-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--space-xs) var(--space-xs);
+    min-width: 44px;
+    min-height: 44px;
+    flex: 1;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--safari-brun);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.panel-tab svg {
+    width: 18px;
+    height: 18px;
+}
+
+.panel-tab:hover {
+    opacity: 0.75;
+}
+
+.panel-tab--active {
+    opacity: 1;
+    border-bottom-color: var(--safari-ocre);
+    color: var(--safari-ocre);
+}
+
+/* Hide tab labels on mobile — icons only */
+.panel-tab-label {
+    display: none;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* =========================================
+   Panel Content
+   ========================================= */
+
+.panel-content {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--space-md);
+    scrollbar-width: thin;
+    scrollbar-color: var(--safari-ocre) transparent;
+    overscroll-behavior: contain;
+}
+
+.panel-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+    background: var(--safari-ocre);
+    border-radius: 3px;
+}
+
+.panel-content--active {
+    display: flex;
+}
+
+/* Itinerary panel: day-cards handles its own padding and scroll */
+.panel-content[data-panel-id="itinerary"] {
+    padding: 0;
+    overflow-y: hidden;
 }
 
 /* Day Cards Container */
@@ -405,9 +560,10 @@ body {
     flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: var(--space-md);
+    padding: var(--space-sm);
     scrollbar-width: thin;
     scrollbar-color: var(--safari-ocre) transparent;
+    overscroll-behavior: contain;
 }
 
 .day-cards::-webkit-scrollbar {
@@ -431,7 +587,7 @@ body {
     background: white;
     border: 1px solid rgba(93, 64, 55, 0.08);
     border-radius: 12px;
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-xs);
     cursor: pointer;
     transition: all var(--transition-base);
     position: relative;
@@ -483,15 +639,16 @@ body {
 .day-card-summary {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
-    padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+    min-height: 44px;
 }
 
 /* Day Card Number */
 .day-card-number {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--safari-ocre) 0%, var(--safari-accent) 100%);
     color: white;
@@ -499,7 +656,7 @@ body {
     align-items: center;
     justify-content: center;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 700;
     box-shadow: var(--shadow-sm);
     transition: all var(--transition-base);
@@ -517,12 +674,12 @@ body {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.2rem;
 }
 
 .day-card-title {
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: 0.938rem;
     font-weight: 600;
     color: var(--safari-brun);
     line-height: 1.25;
@@ -535,8 +692,8 @@ body {
 .day-card-meta {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
-    font-size: 0.75rem;
+    gap: var(--space-xs);
+    font-size: 0.7rem;
     color: var(--safari-brun);
     opacity: 0.6;
 }
@@ -610,7 +767,7 @@ body {
 
 .day-card.expanded .day-card-details-inner {
     overflow-y: auto;
-    max-height: 50vh;
+    max-height: 40vh;
     scrollbar-width: thin;
     scrollbar-color: var(--safari-ocre) transparent;
     padding-bottom: var(--space-xs);
@@ -626,22 +783,22 @@ body {
 }
 
 .detail-section {
-    padding: 0 var(--space-lg) var(--space-md);
+    padding: 0 var(--space-md) var(--space-sm);
 }
 
 .detail-section:first-child {
     padding-top: 0;
     border-top: 1px solid rgba(196, 163, 90, 0.1);
     margin-top: 0;
-    padding-top: var(--space-md);
+    padding-top: var(--space-sm);
 }
 
 .detail-description {
-    font-size: 0.813rem;
-    line-height: 1.7;
+    font-size: 0.788rem;
+    line-height: 1.65;
     color: var(--safari-brun);
     opacity: 0.8;
-    margin-top: var(--space-sm);
+    margin-top: var(--space-xs);
 }
 
 .detail-description p {
@@ -657,7 +814,7 @@ body {
     align-items: center;
     gap: var(--space-xs);
     font-family: var(--font-body);
-    font-size: 0.7rem;
+    font-size: 0.675rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -679,7 +836,7 @@ body {
 }
 
 .detail-activities li {
-    font-size: 0.8rem;
+    font-size: 0.775rem;
     color: var(--safari-brun);
     padding-left: var(--space-md);
     position: relative;
@@ -710,7 +867,7 @@ body {
     background: linear-gradient(135deg, rgba(107, 142, 35, 0.08), rgba(107, 142, 35, 0.15));
     border: 1px solid rgba(107, 142, 35, 0.2);
     border-radius: 20px;
-    font-size: 0.7rem;
+    font-size: 0.675rem;
     font-weight: 500;
     color: var(--safari-vert);
     max-width: 100%;
@@ -729,7 +886,7 @@ body {
 }
 
 .detail-highlights li {
-    font-size: 0.8rem;
+    font-size: 0.775rem;
     color: var(--safari-brun);
     padding-left: var(--space-md);
     position: relative;
@@ -751,8 +908,8 @@ body {
 .detail-accommodation {
     background: rgba(196, 163, 90, 0.05);
     border-radius: 8px;
-    padding: var(--space-md) var(--space-lg) !important;
-    margin: 0 var(--space-md) var(--space-sm);
+    padding: var(--space-sm) var(--space-md) !important;
+    margin: 0 var(--space-sm) var(--space-xs);
 }
 
 /* =========================================
@@ -789,18 +946,18 @@ body {
 
 .detail-gallery-slide img {
     width: 100%;
-    height: 160px;
+    height: 140px;
     object-fit: cover;
     display: block;
 }
 
-/* Gallery Arrow Buttons */
+/* Gallery Arrow Buttons — always visible on mobile (no hover) */
 .detail-gallery-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(calc(-50% - 8px));
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(4px);
     border: none;
@@ -813,17 +970,14 @@ body {
     box-shadow: var(--shadow-sm);
     transition: all var(--transition-fast);
     z-index: 2;
-    opacity: 0;
-}
-
-.detail-gallery:hover .detail-gallery-arrow {
-    opacity: 1;
+    opacity: 0.8;
 }
 
 .detail-gallery-arrow:hover {
     background: white;
     box-shadow: var(--shadow-md);
     color: var(--safari-ocre);
+    opacity: 1;
 }
 
 .detail-gallery-prev {
@@ -863,111 +1017,17 @@ body {
 
 .detail-accommodation-name {
     font-family: var(--font-display);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--safari-brun);
     margin-bottom: 0.25rem;
 }
 
 .detail-accommodation-desc {
-    font-size: 0.75rem;
+    font-size: 0.725rem;
     line-height: 1.5;
     color: var(--safari-brun);
     opacity: 0.7;
-}
-
-/* =========================================
-   Panel Tabs Navigation
-   ========================================= */
-
-.panel-tabs {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid rgba(196, 163, 90, 0.15);
-    padding: 0 var(--space-sm);
-    overflow-x: auto;
-    scrollbar-width: none;
-    flex-shrink: 0;
-}
-
-.panel-tabs::-webkit-scrollbar {
-    display: none;
-}
-
-.panel-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: var(--space-sm) var(--space-xs);
-    min-width: 0;
-    flex: 1;
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    color: var(--safari-brun);
-    opacity: 0.5;
-    cursor: pointer;
-    transition: all var(--transition-base);
-}
-
-.panel-tab svg {
-    width: 18px;
-    height: 18px;
-}
-
-.panel-tab:hover {
-    opacity: 0.75;
-}
-
-.panel-tab--active {
-    opacity: 1;
-    border-bottom-color: var(--safari-ocre);
-    color: var(--safari-ocre);
-}
-
-.panel-tab-label {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-}
-
-/* =========================================
-   Panel Content
-   ========================================= */
-
-.panel-content {
-    display: none;
-    flex-direction: column;
-    flex: 1;
-    overflow-y: auto;
-    padding: var(--space-md);
-    scrollbar-width: thin;
-    scrollbar-color: var(--safari-ocre) transparent;
-}
-
-.panel-content::-webkit-scrollbar {
-    width: 5px;
-}
-
-.panel-content::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.panel-content::-webkit-scrollbar-thumb {
-    background: var(--safari-ocre);
-    border-radius: 3px;
-}
-
-.panel-content--active {
-    display: flex;
-}
-
-/* Itinerary panel: day-cards handles its own padding and scroll */
-.panel-content[data-panel-id="itinerary"] {
-    padding: 0;
-    overflow-y: hidden;
 }
 
 /* =========================================
@@ -978,22 +1038,24 @@ body {
     background: white;
     border: 1px solid rgba(93, 64, 55, 0.08);
     border-radius: 12px;
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-xs);
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .info-section-header {
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding: var(--space-md) var(--space-lg);
+    padding: var(--space-md) var(--space-md);
     cursor: pointer;
     transition: background var(--transition-fast);
+    min-height: 44px;
 }
 
 .info-section-header h3 {
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--safari-brun);
     flex: 1;
@@ -1030,10 +1092,18 @@ body {
 
 .info-section-content {
     overflow: hidden;
-    padding: 0 var(--space-lg) var(--space-md);
-    font-size: 0.813rem;
+    padding: 0 var(--space-md);
+    font-size: 0.788rem;
     line-height: 1.6;
     color: var(--safari-brun);
+}
+
+.info-section-content > :first-child {
+    padding-top: var(--space-sm);
+}
+
+.info-section-content > :last-child {
+    padding-bottom: var(--space-sm);
 }
 
 /* =========================================
@@ -1071,8 +1141,8 @@ body {
     border-left: 3px solid var(--safari-accent);
     border-radius: 0 8px 8px 0;
     padding: var(--space-sm) var(--space-md);
-    font-size: 0.8rem;
-    margin: var(--space-sm) 0;
+    font-size: 0.775rem;
+    margin: var(--space-xs) 0;
     display: flex;
     align-items: flex-start;
     gap: var(--space-xs);
@@ -1112,21 +1182,21 @@ body {
 .info-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.75rem;
+    font-size: 0.725rem;
 }
 
 .info-table th {
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    font-size: 0.65rem;
+    font-size: 0.625rem;
     color: var(--safari-ocre);
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--space-xs) var(--space-xs);
     border-bottom: 2px solid rgba(196, 163, 90, 0.2);
     text-align: left;
 }
 
 .info-table td {
-    padding: var(--space-xs) var(--space-sm);
+    padding: var(--space-xs) var(--space-xs);
     border-bottom: 1px solid rgba(93, 64, 55, 0.06);
 }
 
@@ -1165,7 +1235,7 @@ body {
 }
 
 .contact-lang {
-    font-size: 0.7rem;
+    font-size: 0.675rem;
     background: rgba(107, 142, 35, 0.1);
     color: var(--safari-vert);
     padding: 0.1rem 0.4rem;
@@ -1181,7 +1251,7 @@ body {
     align-items: center;
     gap: var(--space-xs);
     padding: 0.25rem 0;
-    font-size: 0.8rem;
+    font-size: 0.775rem;
 }
 
 .checklist-item::before {
@@ -1194,7 +1264,7 @@ body {
 }
 
 .checklist-category {
-    font-size: 0.7rem;
+    font-size: 0.675rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--safari-ocre);
@@ -1218,29 +1288,11 @@ body {
 }
 
 .info-note {
-    font-size: 0.75rem;
+    font-size: 0.725rem;
     color: var(--safari-brun);
     opacity: 0.6;
     margin-top: var(--space-sm);
     line-height: 1.5;
-}
-
-/* =========================================
-   Panel Tabs Responsive
-   ========================================= */
-
-@media (max-width: 768px) {
-    .panel-tab-label {
-        display: none;
-    }
-
-    .panel-tab {
-        padding: var(--space-xs);
-    }
-
-    .panel-tabs {
-        gap: 0;
-    }
 }
 
 /* =========================================
@@ -1309,87 +1361,6 @@ body {
 }
 
 /* =========================================
-   Responsive Design
-   ========================================= */
-
-@media (max-width: 1024px) {
-    :root {
-        --panel-width: 350px;
-    }
-}
-
-@media (max-width: 768px) {
-    :root {
-        --banner-height: 56px;
-        --panel-width: calc(100vw - 2rem);
-    }
-
-    .banner-content {
-        gap: var(--space-sm);
-        padding: 0 var(--space-md);
-    }
-
-    .banner-title {
-        font-size: 1.125rem;
-    }
-
-    .banner-dates,
-    .banner-info {
-        display: none;
-    }
-
-    .banner-stat-value {
-        font-size: 1.125rem;
-    }
-
-    .safari-panel {
-        top: var(--space-md);
-        left: var(--space-md);
-        bottom: auto;
-        max-height: calc(100% - var(--space-xl));
-        right: var(--space-md);
-        width: auto;
-    }
-
-    .safari-panel.collapsed {
-        transform: translateY(calc(-100% - var(--space-md)));
-    }
-
-    .day-card-title {
-        font-size: 0.938rem;
-    }
-
-    .leaflet-popup-content {
-        min-width: 240px;
-    }
-}
-
-@media (max-width: 480px) {
-    .banner-title {
-        font-size: 1rem;
-    }
-
-    .banner-stat-value {
-        font-size: 1rem;
-    }
-
-    .banner-divider:nth-child(n+4) {
-        display: none;
-    }
-
-    .day-card-summary {
-        padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
-    }
-
-    .day-card-number {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-        font-size: 1rem;
-    }
-}
-
-/* =========================================
    Animations
    ========================================= */
 
@@ -1399,6 +1370,340 @@ body {
     }
     to {
         opacity: 1;
+    }
+}
+
+/* =========================================
+   TABLET — min-width: 768px
+   Also applies on desktop devices (hover + fine pointer)
+   to prevent mobile layout on narrow desktop viewports
+   ========================================= */
+
+@media (min-width: 768px), ((hover: hover) and (pointer: fine)) {
+    :root {
+        --banner-height: 56px;
+        --panel-width: 350px;
+    }
+
+    .banner-content {
+        gap: var(--space-md);
+        padding: 0 var(--space-lg);
+    }
+
+    .banner-title {
+        font-size: 1.25rem;
+    }
+
+    .banner-stat-value {
+        font-size: 1.125rem;
+    }
+
+    .banner-divider {
+        display: block;
+    }
+
+    .banner-stats {
+        display: flex;
+    }
+
+    .banner-dates {
+        display: block;
+    }
+
+    /* Panel becomes side-positioned overlay */
+    .safari-panel {
+        position: absolute;
+        top: var(--space-md);
+        left: var(--space-md);
+        bottom: var(--space-md);
+        right: auto;
+        width: var(--panel-width);
+        max-height: none;
+        border-radius: 16px;
+        border: 1px solid rgba(196, 163, 90, 0.2);
+        border-bottom: 1px solid rgba(196, 163, 90, 0.2);
+        box-shadow: var(--shadow-xl);
+        transform: none;
+        background: rgba(255, 251, 245, 0.92);
+    }
+
+    /* Disable bottom sheet states on tablet+ */
+    .safari-panel.panel--peek,
+    .safari-panel.panel--half,
+    .safari-panel.panel--full {
+        transform: none;
+    }
+
+    .safari-panel.collapsed {
+        transform: translateX(calc(-100% - var(--space-md)));
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Hide bottom sheet handle on tablet+ */
+    .bottom-sheet-handle {
+        display: none;
+    }
+
+    /* Show panel toggle button */
+    .panel-toggle {
+        display: flex;
+    }
+
+    /* Show reopen button when collapsed */
+    .safari-panel.collapsed ~ .panel-reopen {
+        display: flex;
+    }
+
+    /* Panel header with more padding */
+    .panel-header {
+        padding: var(--space-md) var(--space-lg) var(--space-sm);
+    }
+
+    .panel-title {
+        font-size: 1.375rem;
+    }
+
+    /* Show tab labels — wrap on two lines (4 + 3) */
+    .panel-tab-label {
+        display: block;
+    }
+
+    .panel-tab {
+        padding: var(--space-sm) var(--space-xs);
+        flex: 1 1 calc(100% / 4);
+        min-width: 0;
+    }
+
+    .panel-tabs {
+        padding: 0 var(--space-sm);
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+
+    /* Day cards larger padding */
+    .day-cards {
+        padding: var(--space-md);
+    }
+
+    .day-card {
+        margin-bottom: var(--space-sm);
+    }
+
+    .day-card-summary {
+        gap: var(--space-md);
+        padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+    }
+
+    .day-card-number {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 1.25rem;
+    }
+
+    .day-card-title {
+        font-size: 1rem;
+    }
+
+    .day-card-meta {
+        font-size: 0.75rem;
+    }
+
+    .day-card.expanded .day-card-details-inner {
+        max-height: 50vh;
+    }
+
+    .detail-section {
+        padding: 0 var(--space-lg) var(--space-md);
+    }
+
+    .detail-description {
+        font-size: 0.813rem;
+    }
+
+    .detail-heading {
+        font-size: 0.7rem;
+    }
+
+    .detail-activities li,
+    .detail-highlights li {
+        font-size: 0.8rem;
+    }
+
+    .wildlife-tag {
+        font-size: 0.7rem;
+    }
+
+    .detail-gallery-slide img {
+        height: 160px;
+    }
+
+    .detail-gallery-arrow {
+        opacity: 0;
+    }
+
+    .detail-gallery:hover .detail-gallery-arrow {
+        opacity: 1;
+    }
+
+    .detail-accommodation-name {
+        font-size: 0.9rem;
+    }
+
+    .detail-accommodation-desc {
+        font-size: 0.75rem;
+    }
+
+    /* Info sections */
+    .info-section-header {
+        padding: var(--space-md) var(--space-lg);
+    }
+
+    .info-section-header h3 {
+        font-size: 1.1rem;
+    }
+
+    .info-section-content {
+        padding: 0 var(--space-lg);
+        font-size: 0.813rem;
+    }
+
+    .info-section-content > :last-child {
+        padding-bottom: var(--space-md);
+    }
+
+    .info-warning {
+        font-size: 0.8rem;
+    }
+
+    .info-table {
+        font-size: 0.75rem;
+    }
+
+    .info-table th {
+        font-size: 0.65rem;
+        padding: var(--space-xs) var(--space-sm);
+    }
+
+    .info-table td {
+        padding: var(--space-xs) var(--space-sm);
+    }
+
+    .checklist-item {
+        font-size: 0.8rem;
+    }
+
+    .checklist-category {
+        font-size: 0.7rem;
+    }
+
+    .contact-lang {
+        font-size: 0.7rem;
+    }
+
+    .info-note {
+        font-size: 0.75rem;
+    }
+
+    .detail-accommodation {
+        margin: 0 var(--space-md) var(--space-sm);
+        padding: var(--space-md) var(--space-lg) !important;
+    }
+
+    /* Popup */
+    .safari-popup {
+        padding: var(--space-lg);
+    }
+
+    .safari-popup-number {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+
+    .safari-popup-title {
+        font-size: 1.25rem;
+    }
+
+    .safari-popup-info {
+        font-size: 0.875rem;
+    }
+
+    .leaflet-popup-content {
+        min-width: 280px;
+    }
+
+    .panel-content {
+        padding: var(--space-md);
+    }
+}
+
+/* =========================================
+   DESKTOP — min-width: 1024px
+   ========================================= */
+
+@media (min-width: 1024px) {
+    :root {
+        --banner-height: 64px;
+        --panel-width: 400px;
+    }
+
+    .banner-content {
+        gap: var(--space-lg);
+        padding: 0 var(--space-xl);
+    }
+
+    .banner-title {
+        font-size: 1.5rem;
+    }
+
+    .banner-divider {
+        height: 28px;
+    }
+
+    .banner-stat-value {
+        font-size: 1.375rem;
+    }
+
+    .banner-stat-label {
+        font-size: 0.75rem;
+    }
+
+    .banner-stat {
+        gap: 0.375rem;
+    }
+
+    .banner-dates {
+        display: block;
+    }
+
+    .banner-info {
+        display: block;
+    }
+
+    /* Panel position tweaks */
+    .safari-panel {
+        top: var(--space-lg);
+        left: var(--space-lg);
+        bottom: var(--space-lg);
+    }
+
+    .safari-panel.collapsed {
+        transform: translateX(calc(-100% - var(--space-lg)));
+    }
+
+    .panel-header {
+        padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+
+    .panel-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .panel-toggle {
+        width: 32px;
+        height: 32px;
     }
 }
 
@@ -1418,9 +1723,11 @@ body {
         position: relative;
         width: 100%;
         box-shadow: none;
+        transform: none;
     }
 
-    .panel-toggle {
+    .panel-toggle,
+    .bottom-sheet-handle {
         display: none;
     }
 
@@ -1431,5 +1738,19 @@ body {
     .day-card-details {
         max-height: none;
         opacity: 1;
+    }
+}
+
+/* =========================================
+   Reduced Motion
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

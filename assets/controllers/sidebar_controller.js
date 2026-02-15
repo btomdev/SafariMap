@@ -52,6 +52,9 @@ export default class extends Controller {
             mapController.selectDay(dayNumber);
         }
 
+        // On mobile, expand bottom sheet to half if peeked
+        this._expandBottomSheetIfPeeked();
+
         // Scroll card into view
         this.scrollCardIntoView(card);
     }
@@ -199,7 +202,24 @@ export default class extends Controller {
             card.classList.add('expanded');
             this.expandedCard = card;
 
+            // On mobile, expand bottom sheet to half if peeked
+            this._expandBottomSheetIfPeeked();
+
             this.scrollCardIntoView(card);
+        }
+    }
+
+    _getBottomSheetController() {
+        const el = document.querySelector('[data-controller~="bottom-sheet"]');
+        if (!el) return null;
+
+        return this.application.getControllerForElementAndIdentifier(el, 'bottom-sheet');
+    }
+
+    _expandBottomSheetIfPeeked() {
+        const bottomSheet = this._getBottomSheetController();
+        if (bottomSheet && bottomSheet.currentState === 'peek') {
+            bottomSheet.half();
         }
     }
 }
